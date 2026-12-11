@@ -9,7 +9,7 @@ Todos os textos abaixo foram **mantidos exatamente como no original**. Confirme 
 - [ ] **Razão social / nome do escritório:** "Santos Pedron Advogados". Há sociedade registrada na OAB? Se houver, informar o número de registro.
 - [ ] **Endereço físico:** o site não informa endereço, mas diz "Atendimento Presencial no RS". Confirmar a cidade e se o endereço deve aparecer.
 - [ ] **Domínio:** santospedron.adv.br. Confirmar se está registrado e ativo.
-- [ ] **Instagram:** @santospedron.adv.br. Confirmar o perfil (hoje é só texto, sem link).
+- [x] **Instagram:** @pedron_adv (https://www.instagram.com/pedron_adv/), informado pelo escritório e já aplicado no rodapé e no menu mobile.
 - [ ] **E-mail:** não existe no site. Confirmar se deve ser incluído.
 
 ## Afirmações que exigem confirmação
@@ -24,7 +24,7 @@ Todos os textos abaixo foram **mantidos exatamente como no original**. Confirme 
 - [ ] **"© 2026":** atualizar o ano conforme a data de publicação.
 
 ## Imagens
-- [ ] Logo oficial: `assets/logo-santos-pedron.png` (pendente).
+- [x] Logo oficial: aplicada (`assets/logo-santos-pedron.png` original + versões otimizadas para web e favicon).
 - [ ] Foto oficial do Dr. Alexsandro: `assets/dr-alexsandro.jpg` (pendente).
 - [ ] As demais imagens (balança, atendimento, casal, tribunal) são do **Unsplash** e são carregadas de lá. Confirmar se devem ser mantidas ou trocadas por fotos próprias.
 
@@ -32,5 +32,6 @@ Todos os textos abaixo foram **mantidos exatamente como no original**. Confirme 
 - [x] Tailwind via CDN removido: o site agora usa CSS próprio, pronto para produção.
 - [ ] Ícones (Lucide) e fontes (Google Fonts) ainda vêm de CDNs externos. Funciona bem, mas podem ser hospedados localmente se preferirem não depender de terceiros.
 
-## Decisão de design para aprovar
+## Decisões de design para aprovar
+- [ ] O cabeçalho passou a ser sempre escuro: a logo oficial (prata e ouro com relevo) foi desenhada para fundo escuro e perde legibilidade sobre o marfim.
 - [ ] Os títulos deixaram de ser escritos em CAIXA ALTA e passaram para grafia normal (ex.: "Seus direitos não tiram férias."). As palavras são idênticas às do original; mudou só a capitalização. Se preferirem voltar às maiúsculas em algum título, é um ajuste simples.

@@ -2,7 +2,7 @@
 
 Site estático em HTML, CSS e JavaScript, com CSS próprio no próprio `index.html` e ícones Lucide via CDN. Não precisa de build.
 
-Tipografia: Cormorant Garamond (títulos), Manrope (textos) e Cinzel (logotipo). Paleta: preto profundo, grafite, marfim e dourado champanhe (variáveis em `:root`).
+Tipografia: Cormorant Garamond (títulos) e Manrope (textos e navegação). Paleta: preto profundo, grafite, marfim e dourado champanhe (variáveis em `:root`). A marca usa a logo oficial em `assets/`.
 
 - `index.html`: site
 - `assets/`: logo e foto oficiais (veja `assets/LEIA-ME.md`)

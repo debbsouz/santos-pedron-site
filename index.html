@@ -2,21 +2,25 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Santos Pedron Advogados | Excelência e Advocacia Humanizada</title>
   <meta name="description" content="Santos Pedron Adv.br — Defesa estratégica e atendimento jurídico humanizado em Direito Criminal (Plantão 24h), Direito de Família e Direito Previdenciário. OAB/RS." />
   <meta name="theme-color" content="#0D0D0E" />
   <meta name="format-detection" content="telephone=no" />
 
-  <!-- Logo oficial (adicionar o arquivo em assets/logo-santos-pedron.png) -->
-  <link rel="icon" type="image/png" href="assets/logo-santos-pedron.png" />
+  <!-- Ícones da marca (recortes do emblema oficial) -->
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/emblema-santos-pedron-64.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <!-- Logo oficial: pré-carregada por ser o primeiro elemento da marca -->
+  <link rel="preload" as="image" type="image/webp" href="assets/logo-santos-pedron-web.webp" />
 
   <script>document.documentElement.classList.add('js');</script>
 
-  <!-- Tipografia: Cormorant Garamond (títulos editoriais), Manrope (leitura) e Cinzel (logotipo) -->
+  <!-- Tipografia: Cormorant Garamond (títulos) e Manrope (textos e navegação) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Ícones Lucide (versão fixada) -->
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
@@ -48,21 +52,34 @@
 
       --serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
       --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-      --brand: 'Cinzel', 'Times New Roman', serif;
 
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --container: 1320px;
-      --gutter: 24px;
-      --header-h: 72px;
-      --section-y: clamp(88px, 11vw, 168px);
+      --gutter: 22px;
+      --section-y: clamp(80px, 11vw, 168px);
+
+      /* Cabeçalho: altura no topo da página e altura compacta ao rolar */
+      --topbar-h: 0px;
+      --bar-top: 100px;
+      --bar-compact: 72px;
+      --logo-top: 80px;
+      --logo-compact: 56px;
+      --header-top: calc(var(--topbar-h) + var(--bar-top));
     }
-    @media (min-width: 768px) { :root { --gutter: 40px; } }
-    @media (min-width: 1280px) { :root { --gutter: 56px; --header-h: 84px; } }
+    @media (max-width: 379px) {
+      :root { --gutter: 18px; --bar-top: 92px; --logo-top: 72px; --bar-compact: 66px; --logo-compact: 52px; }
+    }
+    @media (min-width: 768px) {
+      :root { --gutter: 40px; --topbar-h: 38px; --bar-top: 112px; --logo-top: 88px; --bar-compact: 78px; --logo-compact: 60px; }
+    }
+    @media (min-width: 1280px) {
+      :root { --gutter: 56px; --bar-top: 140px; --logo-top: 112px; --bar-compact: 88px; --logo-compact: 66px; }
+    }
 
     *, *::before, *::after { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: var(--header-h);
+      scroll-padding-top: var(--bar-compact);
       -webkit-text-size-adjust: 100%;
     }
     body {
@@ -81,10 +98,11 @@
     img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font: inherit; color: inherit; }
-    h1, h2, h3, h4, p, ul, figure, dl, dd { margin: 0; padding: 0; }
-    ul { list-style: none; }
+    h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
     ::selection { background: var(--champ); color: var(--ink); }
     .hidden { display: none !important; }
+    .nowrap { white-space: nowrap; }
 
     :focus { outline: none; }
     :focus-visible { outline: 1px solid var(--champ); outline-offset: 4px; }
@@ -96,7 +114,6 @@
       padding: 0 var(--gutter);
     }
 
-    /* Ícones */
     .icon { width: 18px; height: 18px; flex-shrink: 0; }
     .icon-sm { width: 15px; height: 15px; flex-shrink: 0; }
     .icon-lg { width: 24px; height: 24px; flex-shrink: 0; }
@@ -107,39 +124,39 @@
     .display, .h2, .h3 {
       font-family: var(--serif);
       font-weight: 500;
-      letter-spacing: -0.012em;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
     }
     .display em, .h2 em, .h3 em { font-style: italic; font-weight: 400; }
-
     .display {
-      font-size: clamp(3rem, 7.4vw, 6.25rem);
+      font-size: clamp(2.35rem, 11.2vw, 6.6rem);
+      font-size: clamp(2.35rem, min(11.2vw, 10.4svh), 6.6rem);
       line-height: 0.98;
     }
     .h2 {
-      font-size: clamp(2.35rem, 4.6vw, 3.9rem);
+      font-size: clamp(2.2rem, 4.6vw, 3.9rem);
       line-height: 1.06;
     }
     .h3 {
-      font-size: clamp(2rem, 3.4vw, 2.9rem);
+      font-size: clamp(1.95rem, 3.4vw, 2.9rem);
       line-height: 1.08;
     }
     .lead {
-      font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+      font-size: clamp(1.02rem, 1.35vw, 1.2rem);
       line-height: 1.75;
       font-weight: 300;
     }
+    p { text-wrap: pretty; }
 
-    /* Sobrelinha (eyebrow) com filete */
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 14px;
-      font-family: var(--sans);
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      line-height: 1.5;
+      line-height: 1.6;
     }
     .eyebrow::before {
       content: '';
@@ -149,11 +166,10 @@
       opacity: 0.7;
       flex-shrink: 0;
     }
-    .on-dark .eyebrow { color: var(--champ); }
-    .on-light .eyebrow { color: var(--champ-deep); }
-
     .on-dark { color: var(--on-dark); }
     .on-light { color: var(--text); }
+    .on-dark .eyebrow { color: var(--champ); }
+    .on-light .eyebrow { color: var(--champ-deep); }
     .on-dark .accent { color: var(--champ-soft); }
     .on-light .accent { color: var(--champ-deep); }
 
@@ -166,43 +182,46 @@
       justify-content: center;
       gap: 14px;
       min-height: 56px;
-      padding: 16px 30px;
-      font-family: var(--sans);
+      padding: 16px 28px;
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      line-height: 1.3;
+      line-height: 1.35;
+      text-align: center;
       border: 1px solid transparent;
       border-radius: 0;
       cursor: pointer;
-      text-align: center;
       transition: background-color .45s var(--ease), color .45s var(--ease), border-color .45s var(--ease);
     }
     @media (min-width: 640px) { .btn { white-space: nowrap; } }
-    .btn .icon, .btn .icon-sm { transition: transform .45s var(--ease); }
+    @media (max-width: 379px) {
+      .btn { padding: 16px 18px; letter-spacing: 0.12em; gap: 10px; }
+      .eyebrow { letter-spacing: 0.16em; gap: 10px; }
+      .eyebrow::before { width: 20px; }
+    }
+    .btn .icon-sm { transition: transform .45s var(--ease); }
     .btn:hover .btn-arrow { transform: translateX(4px); }
 
     .btn-champ { background: var(--champ); color: var(--ink); }
     .btn-champ:hover { background: var(--champ-soft); }
 
     .btn-ink { background: var(--ink); color: var(--on-dark); }
-    .btn-ink .icon, .btn-ink .icon-sm { color: var(--champ); }
+    .btn-ink .icon-sm { color: var(--champ); }
     .btn-ink:hover { background: var(--graphite-2); color: var(--champ-soft); }
 
-    /* Link textual com seta */
     .text-link {
       display: inline-flex;
       align-items: center;
       gap: 12px;
+      min-height: 48px;
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      padding: 10px 0;
       background-image: linear-gradient(currentColor, currentColor);
       background-size: 0 1px;
-      background-position: 0 100%;
+      background-position: 0 calc(100% - 10px);
       background-repeat: no-repeat;
       transition: background-size .5s var(--ease), color .3s ease;
     }
@@ -211,210 +230,201 @@
     .text-link:hover .icon-sm { transform: translate(3px, 3px); }
 
     /* ==================================================================
-       4. BARRA INSTITUCIONAL + CABEÇALHO
+       4. CABEÇALHO — palco da marca
        ================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 60;
+      color: var(--on-dark);
+      background: linear-gradient(180deg, rgba(13, 13, 14, 0.92) 0%, rgba(13, 13, 14, 0.55) 70%, rgba(13, 13, 14, 0) 100%);
+      transition: background-color .5s var(--ease), box-shadow .5s var(--ease);
+    }
+    .site-header.is-scrolled, body.menu-open .site-header {
+      background: rgba(13, 13, 14, 0.94);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      box-shadow: 0 1px 0 var(--hair-dark), 0 20px 40px -30px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Barra institucional (tablet e desktop) */
     .topbar {
-      position: relative;
-      z-index: 30;
-      background: #08080A;
+      height: var(--topbar-h);
+      overflow: hidden;
       border-bottom: 1px solid var(--hair-dark);
       color: var(--on-dark-muted);
       font-size: 11px;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
+      transition: height .5s var(--ease), opacity .4s ease, border-color .4s ease;
     }
-    .topbar__inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      padding-top: 9px;
-      padding-bottom: 9px;
-      text-align: center;
-    }
-    .topbar__info { display: block; line-height: 1.6; }
-    .topbar__info > span { display: inline; }
-    .topbar__sep { margin: 0 8px; }
-    .topbar__oab { color: var(--champ); font-weight: 600; letter-spacing: 0.18em; }
-    .topbar__sep { opacity: 0.3; }
-    .topbar__plantao { display: inline-flex; align-items: center; gap: 10px; color: var(--on-dark); transition: color .3s ease; }
+    .topbar__inner { height: 100%; display: none; align-items: center; justify-content: space-between; gap: 24px; }
+    .topbar__info { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+    .topbar__oab { color: var(--champ); font-weight: 600; letter-spacing: 0.2em; }
+    .topbar__sep { opacity: 0.35; }
+    .topbar__plantao { display: inline-flex; align-items: center; align-self: stretch; gap: 10px; color: var(--on-dark); white-space: nowrap; transition: color .3s ease; }
     .topbar__plantao:hover { color: var(--champ-soft); }
     .topbar__plantao strong { font-weight: 600; letter-spacing: 0.08em; }
+    .is-scrolled .topbar { height: 0; opacity: 0; border-bottom-color: transparent; }
+    @media (min-width: 768px) { .topbar__inner { display: flex; } }
+
     .pulse { position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--champ); flex-shrink: 0; }
     .pulse::after {
       content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--champ);
-      animation: pulse 2.6s cubic-bezier(0, 0, .2, 1) infinite;
+      animation: pulse 2.8s cubic-bezier(0, 0, .2, 1) infinite;
     }
     @keyframes pulse { 0% { transform: scale(1); opacity: .6; } 80%, 100% { transform: scale(2.8); opacity: 0; } }
-    @media (min-width: 768px) {
-      .topbar__inner { flex-direction: row; text-align: left; }
-      .topbar__info { display: flex; align-items: center; gap: 12px; }
-      .topbar__sep { margin: 0; }
-    }
 
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      transition: background-color .5s var(--ease), border-color .5s var(--ease), color .5s var(--ease);
-      border-bottom: 1px solid transparent;
-    }
-    .site-header.header-dark {
-      background: rgba(13, 13, 14, 0.86);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
-      backdrop-filter: blur(16px) saturate(140%);
-      border-bottom-color: var(--hair-dark);
-      color: var(--on-dark);
-    }
-    .site-header.header-light {
-      background: rgba(250, 248, 243, 0.9);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
-      backdrop-filter: blur(16px) saturate(140%);
-      border-bottom-color: var(--hair-light);
-      color: var(--text);
-    }
-    .header__inner {
-      height: var(--header-h);
+    .header-bar { height: var(--bar-top); transition: height .55s var(--ease); }
+    .is-scrolled .header-bar { height: var(--bar-compact); }
+    .header__grid {
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 32px;
+      gap: 20px;
     }
 
-    /* Marca */
-    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
-    .brand-emblem { width: 40px; height: 40px; flex-shrink: 0; }
-    .brand-emblem svg { width: 100%; height: 100%; overflow: visible; }
-    .brand-official { display: none; height: 44px; width: auto; max-width: 56px; object-fit: contain; }
-    .has-official-logo .brand-official { display: block; }
-    .has-official-logo .brand-emblem { display: none; }
-    .brand__text { display: flex; flex-direction: column; line-height: 1; }
-    .brand__name {
-      font-family: var(--brand);
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: 0.2em;
-      white-space: nowrap;
+    /* Logo oficial */
+    .brand { display: flex; align-items: center; flex-shrink: 0; }
+    .brand img {
+      height: var(--logo-top);
+      width: auto;
+      transition: height .55s var(--ease), filter .4s ease;
     }
-    .brand__sub {
-      display: flex; align-items: center; gap: 8px;
-      margin-top: 7px;
-      font-family: var(--brand);
-      font-size: 9px;
-      font-weight: 500;
-      letter-spacing: 0.42em;
-      color: var(--champ);
-    }
-    .brand__sub::before, .brand__sub::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .55; }
-    .header-light .brand__sub { color: var(--champ-deep); }
-    #logo-monogram { transition: fill .5s ease; }
-    .header-light #logo-monogram { fill: url(#charcoalGrad); }
-    @media (min-width: 1280px) {
-      .brand-emblem { width: 46px; height: 46px; }
-      .brand__name { font-size: 17px; }
-    }
+    .is-scrolled .brand img { height: var(--logo-compact); }
+    .brand:hover img { filter: brightness(1.08); }
 
     /* Navegação */
-    .nav { display: none; align-items: center; gap: clamp(24px, 2.6vw, 44px); }
+    .nav { display: none; align-items: center; gap: clamp(20px, 2vw, 40px); }
     .nav-link {
       position: relative;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      opacity: 0.78;
-      padding: 8px 0;
-      transition: opacity .3s ease, color .3s ease;
+      padding: 10px 0;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: rgba(236, 232, 224, 0.72);
+      transition: color .3s ease;
     }
     .nav-link::after {
       content: '';
-      position: absolute; left: 0; right: 0; bottom: 2px;
+      position: absolute; left: 0; right: 0; bottom: 4px;
       height: 1px;
       background: var(--champ);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform .5s var(--ease);
     }
-    .nav-link:hover, .nav-link.is-active { opacity: 1; }
+    .nav-link:hover, .nav-link.is-active { color: var(--on-dark); }
     .nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); }
-    .header-light .nav-link::after { background: var(--champ-deep); }
 
-    .header__actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .header__right { display: flex; align-items: center; gap: 14px; }
     .header-cta {
       display: none;
       align-items: center;
       gap: 10px;
+      min-height: 44px;
       padding: 12px 20px;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
+      white-space: nowrap;
       border: 1px solid rgba(200, 178, 125, 0.55);
       color: var(--champ-soft);
       transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease);
     }
     .header-cta:hover { background: var(--champ); border-color: var(--champ); color: var(--ink); }
-    .header-light .header-cta { border-color: var(--text); color: var(--text); }
-    .header-light .header-cta:hover { background: var(--ink); border-color: var(--ink); color: var(--on-dark); }
 
     .menu-toggle {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 44px; height: 44px;
+      display: inline-flex; align-items: center; gap: 12px;
+      height: 48px;
+      padding: 0 4px 0 14px;
       background: none;
-      border: 1px solid rgba(200, 178, 125, 0.45);
-      color: var(--champ-soft);
+      border: 0;
       cursor: pointer;
-      transition: border-color .3s ease;
+      color: var(--on-dark);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
     }
-    .menu-toggle:hover { border-color: var(--champ); }
-    .header-light .menu-toggle { border-color: var(--hair-light); color: var(--text); }
+    .menu-toggle__lines { position: relative; width: 26px; height: 12px; }
+    .menu-toggle__lines span {
+      position: absolute; left: 0; right: 0; height: 1px; background: currentColor;
+      transition: transform .45s var(--ease), top .45s var(--ease), width .45s var(--ease), opacity .3s ease;
+    }
+    .menu-toggle__lines span:nth-child(1) { top: 0; }
+    .menu-toggle__lines span:nth-child(2) { top: 11px; left: 8px; }
+    .menu-toggle[aria-expanded="true"] .menu-toggle__lines span:nth-child(1) { top: 6px; transform: rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] .menu-toggle__lines span:nth-child(2) { top: 6px; left: 0; transform: rotate(-45deg); }
+    .menu-toggle__label { display: none; }
+    @media (min-width: 400px) { .menu-toggle__label { display: inline; } }
 
     @media (min-width: 640px) { .header-cta { display: inline-flex; } }
-    @media (min-width: 1100px) {
+    @media (min-width: 1280px) {
+      .header__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 32px;
+      }
       .nav { display: flex; }
+      .nav--left { justify-self: start; }
+      .header__right { justify-self: end; gap: clamp(20px, 2vw, 40px); }
       .menu-toggle { display: none; }
     }
+    @media (min-width: 1440px) { .nav-link { letter-spacing: 0.18em; } }
 
     /* Menu mobile em tela cheia */
     .mobile-menu {
       position: fixed;
       inset: 0;
-      z-index: 45;
+      z-index: 55;
       background: var(--ink);
-      padding: calc(var(--header-h) + 40px) var(--gutter) 40px;
+      padding: calc(var(--bar-compact) + 24px) var(--gutter) max(28px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 40px;
       overflow-y: auto;
       animation: menuIn .5s var(--ease);
     }
     @keyframes menuIn { from { opacity: 0; } to { opacity: 1; } }
-    .mobile-menu__list { display: flex; flex-direction: column; }
+    .mobile-menu__list { counter-reset: m; }
+    .mobile-menu__list li { counter-increment: m; }
     .mobile-link {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 18px 0;
+      display: flex; align-items: baseline; gap: 18px;
+      padding: 16px 0;
       border-bottom: 1px solid var(--hair-dark);
       font-family: var(--serif);
-      font-size: clamp(1.7rem, 6.5vw, 2.3rem);
+      font-size: clamp(1.65rem, 7vw, 2.3rem);
       font-weight: 500;
       line-height: 1.15;
       color: var(--on-dark);
       transition: color .3s ease, padding-left .4s var(--ease);
+      animation: linkIn .6s var(--ease) both;
     }
-    .mobile-link:hover, .mobile-link.is-active { color: var(--champ-soft); padding-left: 6px; }
-    .mobile-menu .mobile-link-cta {
-      margin-top: 40px;
-      border: 0;
-      padding: 18px 24px;
-      justify-content: center;
-      background: var(--champ);
-      color: var(--ink);
+    .mobile-link::before {
+      content: '0' counter(m);
       font-family: var(--sans);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--champ);
+      min-width: 20px;
     }
-    .mobile-menu .mobile-link-cta:hover { padding-left: 24px; color: var(--ink); background: var(--champ-soft); }
+    .mobile-menu__list li:nth-child(2) .mobile-link { animation-delay: .05s; }
+    .mobile-menu__list li:nth-child(3) .mobile-link { animation-delay: .1s; }
+    .mobile-menu__list li:nth-child(4) .mobile-link { animation-delay: .15s; }
+    @keyframes linkIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .mobile-link:hover, .mobile-link.is-active { color: var(--champ-soft); }
+    .mobile-menu__foot { display: grid; gap: 22px; }
+    .mobile-menu__foot .btn { width: 100%; }
+    .mobile-menu__info { display: grid; gap: 10px; font-size: 13px; line-height: 1.6; color: var(--on-dark-muted); }
+    .mobile-menu__info a { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; color: var(--on-dark); }
+    .mobile-menu__info .icon-sm { color: var(--champ); }
+    .mobile-menu__oab { color: var(--champ); font-weight: 600; letter-spacing: 0.18em; font-size: 11px; }
     body.menu-open { overflow: hidden; }
 
     /* ==================================================================
@@ -422,132 +432,124 @@
        ================================================================== */
     .hero {
       position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--header-top);
       background: var(--ink);
-      border-bottom: 1px solid var(--hair-dark);
+      overflow: hidden;
     }
-    .hero__content {
+    .hero__media { position: absolute; inset: 0; z-index: 0; background: var(--graphite); }
+    .hero__media img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: 62% 18%;
+      filter: grayscale(0.3) contrast(1.06) brightness(0.8);
+      transform: scale(1.06);
+      animation: heroImg 2.6s var(--ease) forwards;
+    }
+    @keyframes heroImg { to { transform: scale(1); } }
+    .hero__media::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(13, 13, 14, 0.75) 0%, rgba(13, 13, 14, 0.35) 30%, rgba(13, 13, 14, 0.82) 62%, var(--ink) 100%);
+    }
+
+    .hero__inner {
       position: relative;
       z-index: 2;
-      padding: clamp(56px, 9vw, 96px) var(--gutter) clamp(56px, 8vw, 88px);
-      align-self: center;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      padding-top: 40px;
+      padding-bottom: 40px;
     }
-    .hero__content .eyebrow { margin-bottom: clamp(28px, 4vw, 44px); }
-    .hero .display .accent { display: block; }
-    .hero__lead {
-      margin-top: clamp(28px, 3.5vw, 40px);
-      max-width: 34rem;
-      color: var(--on-dark-muted);
-    }
+    .hero__content { width: 100%; max-width: 46rem; }
+    .hero__content .eyebrow { margin-bottom: 24px; }
+    .hero .display .accent { display: block; color: var(--champ-soft); }
+    .hero__lead { margin-top: 24px; max-width: 34rem; color: rgba(236, 232, 224, 0.78); }
     .hero__actions {
-      margin-top: clamp(36px, 4.5vw, 52px);
+      margin-top: 32px;
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 12px;
+      gap: 6px;
     }
     .hero__actions .text-link { justify-content: center; color: var(--on-dark); }
-    .hero__stats {
-      margin-top: clamp(48px, 6vw, 80px);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+
+    /* Faixa de credibilidade */
+    .hero__band {
+      position: relative;
+      z-index: 2;
       border-top: 1px solid var(--hair-dark);
-      max-width: 36rem;
+      background: rgba(13, 13, 14, 0.6);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
     }
-    .hero__stats > div { padding: 24px 16px 0 0; }
-    .hero__stats > div + div { padding-left: 16px; border-left: 1px solid var(--hair-dark); }
-    .hero__stats dt {
+    .hero__band-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .stat { padding: 20px 10px 20px 0; }
+    .stat + .stat { padding-left: 14px; border-left: 1px solid var(--hair-dark); }
+    .stat dt {
       font-family: var(--serif);
-      font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+      font-size: clamp(1.4rem, 6.4vw, 2.6rem);
       font-weight: 500;
       line-height: 1;
       color: var(--on-dark);
     }
-    .hero__stats dd {
-      margin-top: 10px;
-      font-size: 11px;
-      line-height: 1.5;
-      letter-spacing: 0.02em;
-      color: var(--on-dark-muted);
-    }
-
-    .hero__media {
-      position: relative;
-      min-height: 440px;
-      overflow: hidden;
-      background: var(--graphite);
-    }
-    .hero__media img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 30%;
-      filter: grayscale(0.25) contrast(1.05) brightness(0.82);
-      transform: scale(1.04);
-      animation: heroImg 2.4s var(--ease) forwards;
-    }
-    @keyframes heroImg { to { transform: scale(1); } }
-    .hero__media::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(180deg, var(--ink) 0%, rgba(13, 13, 14, 0) 28%, rgba(13, 13, 14, 0) 55%, rgba(13, 13, 14, 0.85) 100%);
-    }
+    .stat dd { margin-top: 8px; font-size: 11px; line-height: 1.45; letter-spacing: 0.02em; color: var(--on-dark-muted); }
     .hero__caption {
-      position: absolute;
-      z-index: 2;
-      left: var(--gutter);
-      right: var(--gutter);
-      bottom: var(--gutter);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 20px 0 0;
-      border-top: 1px solid rgba(200, 178, 125, 0.4);
+      grid-column: 1 / -1;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 16px 0 18px;
+      border-top: 1px solid var(--hair-dark);
     }
-    .hero__caption-label {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--champ);
-    }
-    .hero__caption-name {
-      margin-top: 6px;
-      font-family: var(--brand);
-      font-size: 14px;
-      letter-spacing: 0.18em;
-      color: var(--on-dark);
-    }
+    .hero__caption-label { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--champ); }
+    .hero__caption-name { margin-top: 4px; font-size: 12px; font-weight: 500; letter-spacing: 0.26em; color: var(--on-dark); }
     .hero__caption .icon-lg { color: var(--champ); }
 
     @media (min-width: 640px) {
-      .hero__actions { flex-direction: row; align-items: center; gap: 28px; }
-      .hero__stats > div { padding-right: 24px; }
-      .hero__stats > div + div { padding-left: 24px; }
-      .hero__stats dd { font-size: 12px; letter-spacing: 0.06em; }
+      .hero__actions { flex-direction: row; align-items: center; gap: 32px; }
+      .stat { padding: 26px 24px 26px 0; }
+      .stat + .stat { padding-left: 24px; }
+      .stat dd { font-size: 12px; letter-spacing: 0.05em; }
     }
     @media (min-width: 1024px) {
-      .hero {
-        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-        min-height: max(640px, min(calc(100svh - var(--header-h) - 36px), 900px));
-      }
-      .hero__content {
-        padding-left: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
-        padding-right: clamp(40px, 5vw, 96px);
-      }
-      .hero__media { min-height: 100%; }
-      .hero__media::before {
+      .hero__media { left: auto; width: 54%; }
+      .hero__media::after {
         background:
-          linear-gradient(90deg, var(--ink) 0%, rgba(13, 13, 14, 0.55) 18%, rgba(13, 13, 14, 0) 48%),
-          linear-gradient(180deg, rgba(13, 13, 14, 0) 55%, rgba(13, 13, 14, 0.85) 100%);
+          linear-gradient(90deg, var(--ink) 0%, rgba(13, 13, 14, 0.6) 22%, rgba(13, 13, 14, 0) 55%),
+          linear-gradient(180deg, rgba(13, 13, 14, 0.85) 0%, rgba(13, 13, 14, 0) 26%, rgba(13, 13, 14, 0) 62%, rgba(13, 13, 14, 0.9) 100%);
       }
-      .hero__caption { left: clamp(40px, 4vw, 64px); right: clamp(40px, 4vw, 64px); bottom: clamp(40px, 4vw, 56px); }
+      .hero__media::before {
+        content: '';
+        position: absolute;
+        z-index: 1;
+        top: calc(var(--header-top) + 32px); right: 40px; bottom: 40px; left: 22%;
+        border: 1px solid rgba(200, 178, 125, 0.22);
+        pointer-events: none;
+      }
+      .hero__inner { align-items: center; padding-top: 56px; padding-bottom: 64px; }
+      .hero__content .eyebrow { margin-bottom: 36px; }
+      .hero__lead { margin-top: 36px; }
+      .hero__actions { margin-top: 48px; }
+      .hero__band-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr); }
+      .hero__caption {
+        grid-column: auto;
+        border-top: 0;
+        border-left: 1px solid var(--hair-dark);
+        padding: 26px 0 26px 32px;
+      }
+    }
+    @media (min-width: 1024px) and (max-height: 960px) {
+      .hero__inner { padding-top: 32px; padding-bottom: 40px; }
+      .hero__content .eyebrow { margin-bottom: 24px; }
+      .hero__lead { margin-top: 24px; }
+      .hero__actions { margin-top: 32px; }
     }
 
     /* ==================================================================
@@ -559,6 +561,15 @@
     .bg-paper { background: var(--paper); }
     .bg-ink { background: var(--ink-2); }
 
+    /* Moldura de ícone */
+    .icon-ring {
+      width: 48px; height: 48px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      transition: background-color .45s var(--ease), color .45s var(--ease), border-color .45s var(--ease);
+    }
+
     /* ==================================================================
        7. SOBRE O ESCRITÓRIO
        ================================================================== */
@@ -568,10 +579,10 @@
       gap: clamp(56px, 7vw, 120px);
       align-items: center;
     }
-    .portrait { position: relative; max-width: 460px; margin: 0 auto; width: 100%; }
+    .portrait { position: relative; max-width: 440px; margin: 0 auto; width: calc(100% - 14px); }
     .portrait__frame {
       position: absolute;
-      top: 22px; left: 22px; right: -22px; bottom: 70px;
+      top: 14px; left: 14px; right: -14px; bottom: 66px;
       border: 1px solid rgba(122, 101, 54, 0.35);
       pointer-events: none;
     }
@@ -581,72 +592,52 @@
       overflow: hidden;
       background: radial-gradient(120% 80% at 50% 30%, #26262A 0%, #141416 70%);
     }
-    .portrait__placeholder {
+    .portrait__placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .portrait__placeholder img { width: 46%; height: auto; opacity: 0.22; filter: grayscale(0.2); }
+    .portrait__photo {
       position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .portrait__placeholder span {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 400;
-      font-size: clamp(6rem, 14vw, 9rem);
-      line-height: 1;
-      color: rgba(200, 178, 125, 0.32);
-    }
-    .portrait__slot img {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
+      width: 100%; height: 100% !important;
       object-fit: cover; object-position: 50% 20%;
       transition: transform 1.4s var(--ease);
     }
-    @media (hover: hover) { .portrait:hover .portrait__slot img { transform: scale(1.025); } }
+    @media (hover: hover) { .portrait:hover .portrait__photo { transform: scale(1.025); } }
     .portrait figcaption {
-      position: relative;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
+      display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
       gap: 6px 16px;
-      padding: 22px 0 18px;
+      padding: 20px 0 16px;
       border-bottom: 1px solid var(--hair-light);
     }
-    .portrait__name {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      color: var(--text);
-    }
+    .portrait__name { font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: var(--text); }
     .portrait__role { font-size: 12px; letter-spacing: 0.06em; color: var(--text-muted); }
 
-    .about__body .h2 { margin-top: 28px; max-width: 15em; }
-    .about__body .lead { margin-top: 36px; color: var(--text); }
+    .about__body .h2 { margin-top: 24px; max-width: 15em; }
+    .about__body .lead { margin-top: 32px; color: var(--text); }
     .about__body .lead + p { margin-top: 20px; color: var(--text-muted); max-width: 40rem; }
     .about__body strong { font-weight: 600; color: var(--text); }
 
-    .pillars {
-      margin-top: clamp(48px, 6vw, 72px);
+    .pillars { margin-top: clamp(44px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr); }
+    .pillar {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: 48px minmax(0, 1fr);
+      column-gap: 18px;
+      padding: 24px 0;
+      border-top: 1px solid var(--hair-light);
     }
-    .pillar { padding: 26px 0; border-top: 1px solid var(--hair-light); }
-    .pillar .icon { color: var(--champ-deep); }
-    .pillar h3 {
-      margin-top: 16px;
-      font-family: var(--serif);
-      font-size: 1.45rem;
-      font-weight: 600;
-      line-height: 1.2;
-      color: var(--text);
+    .pillar .icon-ring { color: var(--champ-deep); border-color: rgba(122, 101, 54, 0.35); }
+    .pillar h3 { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1.2; color: var(--text); }
+    .pillar p { margin-top: 6px; font-size: 14px; line-height: 1.7; color: var(--text-muted); }
+    @media (hover: hover) {
+      .pillar:hover .icon-ring { background: var(--ink); border-color: var(--ink); color: var(--champ); }
     }
-    .pillar p { margin-top: 8px; font-size: 14px; line-height: 1.7; color: var(--text-muted); }
-
     @media (min-width: 640px) {
-      .pillars { grid-template-columns: repeat(3, 1fr); gap: 32px; }
-      .pillar { padding: 28px 0 0; }
+      .pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+      .pillar { grid-template-columns: minmax(0, 1fr); padding: 28px 0 0; }
+      .pillar h3 { margin-top: 20px; }
     }
     @media (min-width: 1024px) {
       .about { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-      .portrait { margin: 0; }
+      .portrait { margin: 0; width: calc(100% - 22px); }
+      .portrait__frame { top: 22px; left: 22px; right: -22px; bottom: 70px; }
     }
 
     /* ==================================================================
@@ -655,32 +646,37 @@
     .areas__head {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 28px;
+      gap: 24px;
       align-items: end;
-      padding-bottom: clamp(40px, 5vw, 64px);
-      border-bottom: 1px solid var(--hair-light);
     }
-    .areas__head .h2 { margin-top: 24px; }
+    .areas__head .h2 { margin-top: 22px; }
     .areas__intro { color: var(--text-muted); max-width: 32rem; }
 
-    .tabs { display: flex; gap: 36px; margin-top: 32px; flex-wrap: wrap; }
+    .tabs {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--hair-light);
+    }
     .tab-btn {
       position: relative;
+      min-height: 56px;
+      padding: 12px 8px;
       background: none;
       border: 0;
-      padding: 10px 0;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.12em;
+      line-height: 1.4;
       text-transform: uppercase;
       color: var(--text-muted);
-      transition: color .3s ease;
+      transition: color .3s ease, background-color .3s ease;
     }
     .tab-btn::after {
       content: '';
-      position: absolute; left: 0; right: 0; bottom: 0;
-      height: 1px;
+      position: absolute; left: 0; right: 0; bottom: -1px;
+      height: 2px;
       background: var(--champ-deep);
       transform: scaleX(0);
       transform-origin: left;
@@ -692,21 +688,23 @@
     .panel {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: clamp(40px, 6vw, 96px);
+      gap: 36px;
       align-items: center;
-      padding-top: clamp(48px, 6vw, 88px);
+      padding-top: 44px;
     }
-    .panel__media { position: relative; }
+    .panel__media { position: relative; overflow: hidden; }
     .panel__media img {
       width: 100%;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 4 / 3;
       object-fit: cover;
       filter: saturate(0.82) contrast(1.02);
+      transition: transform 1.4s var(--ease);
     }
+    @media (hover: hover) { .panel__media:hover img { transform: scale(1.03); } }
     .panel__media::after {
       content: '';
       position: absolute;
-      inset: 16px;
+      inset: 14px;
       border: 1px solid rgba(250, 248, 243, 0.45);
       pointer-events: none;
     }
@@ -715,17 +713,16 @@
       font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--champ-deep);
     }
-    .panel__body .h3 { margin-top: 22px; }
+    .panel__body .h3 { margin-top: 20px; }
     .panel__body .h3 .accent { display: block; }
-    .panel__text { margin-top: 28px; color: var(--text-muted); max-width: 36rem; }
+    .panel__text { margin-top: 24px; color: var(--text-muted); max-width: 36rem; }
     .panel__text strong { font-weight: 600; color: var(--text); }
-
-    .checklist { margin-top: 36px; border-top: 1px solid var(--hair-light); }
+    .checklist { margin-top: 32px; border-top: 1px solid var(--hair-light); }
     .checklist li {
       display: grid;
-      grid-template-columns: 28px 1fr;
-      gap: 12px;
-      padding: 18px 0;
+      grid-template-columns: 26px minmax(0, 1fr);
+      gap: 10px;
+      padding: 16px 0;
       border-bottom: 1px solid var(--hair-light);
       font-size: 15px;
       line-height: 1.65;
@@ -733,13 +730,26 @@
     }
     .checklist li strong { font-weight: 600; color: var(--text); }
     .checklist .icon-sm { margin-top: 5px; color: var(--champ-deep); }
-    .panel__body .btn { margin-top: 40px; }
+    .panel__body .btn { margin-top: 36px; width: 100%; }
 
+    @media (min-width: 640px) {
+      .tabs { display: flex; gap: 40px; border-bottom: 0; }
+      .tab-btn { min-height: 48px; padding: 10px 0; letter-spacing: 0.16em; font-size: 12px; }
+      .tab-btn::after { height: 1px; bottom: 0; }
+      .panel__body .btn { width: auto; }
+    }
     @media (min-width: 1024px) {
-      .areas__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; }
-      .panel { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+      .areas__head {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 64px;
+        padding-bottom: 56px;
+        border-bottom: 1px solid var(--hair-light);
+      }
+      .panel { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(56px, 6vw, 96px); padding-top: 80px; }
       .panel--reverse { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
       .panel--reverse .panel__media { order: 2; }
+      .panel__media img { aspect-ratio: 4 / 5; }
+      .panel__media::after { inset: 16px; }
     }
 
     .fade-in-panel { animation: fadeSlide .7s var(--ease) both; }
@@ -748,14 +758,9 @@
     /* ==================================================================
        9. PLANTÃO CRIMINAL 24H
        ================================================================== */
-    .urgent { overflow: hidden; border-top: 1px solid var(--hair-dark); border-bottom: 1px solid var(--hair-dark); }
+    .urgent { overflow: hidden; }
     .urgent__bg { position: absolute; inset: 0; pointer-events: none; }
-    .urgent__bg img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      opacity: 0.09;
-      filter: grayscale(1);
-    }
+    .urgent__bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.09; filter: grayscale(1); }
     .urgent__bg::after {
       content: '';
       position: absolute; inset: 0;
@@ -763,135 +768,85 @@
                   linear-gradient(180deg, var(--ink-2) 0%, rgba(19, 19, 21, 0.6) 40%, var(--ink-2) 100%);
     }
     .urgent .container { position: relative; z-index: 1; }
-    .urgent__top {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: clamp(56px, 7vw, 96px);
-      align-items: center;
-    }
-    .urgent__title { margin-top: 28px; }
+    .urgent__top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: center; }
+    .urgent__title { margin-top: 24px; }
     .urgent__title .accent { display: block; }
-    .urgent__text { margin-top: 32px; max-width: 38rem; color: var(--on-dark-muted); }
+    .urgent__text { margin-top: 28px; max-width: 38rem; color: var(--on-dark-muted); }
 
     .emergency {
       position: relative;
       background: linear-gradient(180deg, #1A1A1D 0%, #111113 100%);
       border: 1px solid rgba(200, 178, 125, 0.32);
-      padding: clamp(36px, 4.5vw, 56px);
+      padding: 36px 24px;
       text-align: center;
       box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
     }
     .emergency::before {
       content: '';
-      position: absolute;
-      top: -1px; left: 50%;
+      position: absolute; top: -1px; left: 50%;
       width: 64px; height: 2px;
       transform: translateX(-50%);
       background: var(--champ);
     }
-    .emergency__icon {
-      width: 56px; height: 56px;
-      margin: 0 auto;
-      display: flex; align-items: center; justify-content: center;
-      border: 1px solid rgba(200, 178, 125, 0.45);
-      border-radius: 50%;
-      color: var(--champ);
-    }
-    .emergency__label {
-      margin-top: 28px;
-      font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--champ);
-    }
-    .emergency h3 {
-      margin-top: 14px;
-      font-family: var(--serif);
-      font-size: clamp(1.9rem, 3vw, 2.5rem);
-      font-weight: 500;
-      line-height: 1.1;
-    }
+    .emergency .icon-ring { width: 56px; height: 56px; color: var(--champ); border-color: rgba(200, 178, 125, 0.45); }
+    .emergency__label { margin-top: 24px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--champ); }
+    .emergency h3 { margin-top: 14px; font-family: var(--serif); font-size: clamp(1.9rem, 3vw, 2.5rem); font-weight: 500; line-height: 1.1; }
     .emergency h3 .accent { display: block; font-style: italic; font-weight: 400; }
-    .emergency__text { margin-top: 18px; font-size: 14px; line-height: 1.7; color: var(--on-dark-muted); }
-    .emergency .btn { margin-top: 32px; width: 100%; font-size: 15px; letter-spacing: 0.1em; }
-    .emergency__note {
-      margin-top: 22px;
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(163, 158, 149, 0.75);
-    }
+    .emergency__text { margin-top: 16px; font-size: 14px; line-height: 1.7; color: var(--on-dark-muted); }
+    .emergency .btn { margin-top: 28px; width: 100%; font-size: 15px; letter-spacing: 0.1em; white-space: nowrap; }
+    .emergency__note { margin-top: 20px; font-size: 10px; line-height: 1.8; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(163, 158, 149, 0.75); }
 
-    .steps {
-      margin-top: clamp(72px, 9vw, 128px);
+    .steps { margin-top: clamp(64px, 9vw, 128px); display: grid; grid-template-columns: minmax(0, 1fr); }
+    .step {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: 48px minmax(0, 1fr);
+      column-gap: 18px;
+      padding: 26px 0;
+      border-top: 1px solid var(--hair-dark);
     }
-    .step { position: relative; padding: 32px 0; border-top: 1px solid var(--hair-dark); }
-    .step__head { display: flex; align-items: center; justify-content: space-between; }
-    .step__num {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.1rem;
-      color: var(--champ);
-    }
-    .step .icon { color: var(--on-dark-muted); }
-    .step h3 {
-      margin-top: 20px;
-      font-family: var(--serif);
-      font-size: 1.7rem;
-      font-weight: 500;
-      line-height: 1.15;
-      color: var(--on-dark);
-    }
-    .step p { margin-top: 10px; font-size: 14px; line-height: 1.75; color: var(--on-dark-muted); max-width: 22rem; }
-
+    .step .icon-ring { color: var(--champ); border-color: rgba(200, 178, 125, 0.35); }
+    .step__num { display: block; font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--champ); }
+    .step h3 { margin-top: 2px; font-family: var(--serif); font-size: 1.6rem; font-weight: 500; line-height: 1.15; color: var(--on-dark); }
+    .step p { margin-top: 8px; font-size: 14px; line-height: 1.75; color: var(--on-dark-muted); max-width: 22rem; }
+    @media (hover: hover) { .step:hover .icon-ring { background: var(--champ); color: var(--ink); border-color: var(--champ); } }
     @media (min-width: 768px) {
-      .steps { grid-template-columns: repeat(3, 1fr); gap: 40px; }
-      .step { padding: 32px 0 0; }
+      .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+      .step { grid-template-columns: minmax(0, 1fr); padding: 32px 0 0; }
+      .step__num { margin-top: 22px; }
+      .emergency { padding: clamp(36px, 4.5vw, 56px); }
     }
     @media (min-width: 1024px) {
-      .urgent__top { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+      .urgent__top { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(56px, 7vw, 96px); }
     }
 
     /* ==================================================================
        10. CONTATO
        ================================================================== */
-    .contact {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: clamp(48px, 6vw, 96px);
-      align-items: start;
-    }
-    .contact__intro .h2 { margin-top: 24px; }
+    .contact { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; }
+    .contact__intro .h2 { margin-top: 22px; }
     .contact__intro .h2 .accent { display: block; }
-    .contact__intro p:not(.eyebrow) { margin-top: 28px; color: var(--text-muted); max-width: 30rem; }
+    .contact__intro p:not(.eyebrow) { margin-top: 24px; color: var(--text-muted); max-width: 30rem; }
     .contact__intro strong { font-weight: 600; color: var(--text); }
 
     .form-card {
       position: relative;
       background: #FFFFFF;
       border: 1px solid var(--hair-light);
-      padding: clamp(28px, 5vw, 56px);
+      padding: 32px 22px;
       box-shadow: 0 50px 90px -60px rgba(26, 26, 28, 0.35);
     }
     .form-card::before {
       content: '';
-      position: absolute; top: -1px; left: clamp(28px, 5vw, 56px);
+      position: absolute; top: -1px; left: 22px;
       width: 56px; height: 2px;
       background: var(--champ);
     }
-    .form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    .field-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--text);
-    }
+    .form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .field-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text); }
     .field {
       display: block;
       width: 100%;
-      margin-top: 10px;
+      margin-top: 8px;
       padding: 12px 0 14px;
       background: transparent;
       border: 0;
@@ -910,31 +865,25 @@
       -webkit-appearance: none; appearance: none;
       padding-right: 32px;
       cursor: pointer;
+      text-overflow: ellipsis;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237A6536' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 2px center;
     }
     textarea.field { resize: vertical; min-height: 120px; }
-    .form-foot {
-      margin-top: 40px;
-      display: flex;
-      flex-direction: column-reverse;
-      align-items: stretch;
-      gap: 20px;
-    }
-    .form-note {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 12px; line-height: 1.5;
-      color: var(--text-muted);
-    }
+    .form-foot { margin-top: 36px; display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
+    .form-foot .btn { width: 100%; }
+    .form-note { display: flex; align-items: center; gap: 10px; font-size: 12px; line-height: 1.5; color: var(--text-muted); }
     .form-note .icon-sm { color: var(--champ-deep); }
-
     @media (min-width: 640px) {
-      .form-foot { flex-direction: row; align-items: center; justify-content: space-between; }
+      .form-card { padding: clamp(36px, 5vw, 56px); }
+      .form-card::before { left: clamp(36px, 5vw, 56px); }
+      .form-foot { flex-direction: row-reverse; align-items: center; justify-content: space-between; }
+      .form-foot .btn { width: auto; }
     }
     @media (min-width: 1024px) {
-      .contact { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-      .contact__intro { position: sticky; top: calc(var(--header-h) + 48px); }
+      .contact { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(48px, 6vw, 96px); }
+      .contact__intro { position: sticky; top: calc(var(--bar-compact) + 48px); }
     }
 
     /* ==================================================================
@@ -943,102 +892,82 @@
     .footer {
       background: #08080A;
       color: var(--on-dark-muted);
-      padding: clamp(72px, 8vw, 112px) 0 104px;
+      padding: clamp(64px, 8vw, 112px) 0 104px;
       border-top: 1px solid var(--hair-dark);
     }
     .footer__grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 48px;
-      padding-bottom: 56px;
+      gap: 44px;
+      padding-bottom: 48px;
       border-bottom: 1px solid var(--hair-dark);
     }
-    .footer__brand { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .footer__name {
-      font-family: var(--brand);
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      color: var(--on-dark);
-    }
-    .footer__sub {
-      padding-left: 16px;
-      border-left: 1px solid rgba(200, 178, 125, 0.4);
-      font-family: var(--brand);
-      font-size: 11px;
-      letter-spacing: 0.32em;
-      color: var(--champ);
-    }
-    .footer__about { margin-top: 24px; max-width: 26rem; font-size: 14px; line-height: 1.75; }
-    .footer__oab { margin-top: 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--champ); }
-    .footer h4 {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--on-dark);
-    }
-    .footer__list { margin-top: 24px; display: grid; gap: 14px; font-size: 14px; }
-    .footer__list a { transition: color .3s ease; }
+    .footer__logo { display: inline-block; }
+    .footer__logo img { height: 132px; width: auto; }
+    .footer__about { margin-top: 28px; max-width: 26rem; font-size: 14px; line-height: 1.75; }
+    .footer__oab { margin-top: 18px; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--champ); }
+    .footer h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--on-dark); }
+    .footer__list { margin-top: 20px; display: grid; gap: 4px; font-size: 14px; }
+    .footer__list li { display: flex; align-items: center; gap: 12px; min-height: 40px; }
+    .footer__list a { display: inline-flex; align-items: center; min-height: 40px; transition: color .3s ease; }
     .footer__list a:hover { color: var(--champ-soft); }
-    .footer__list li { display: flex; align-items: center; gap: 12px; }
     .footer__list .icon-sm { color: var(--champ); }
     .footer__legal {
-      padding-top: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 12px;
+      padding-top: 28px;
+      display: flex; flex-direction: column; gap: 10px;
+      font-size: 12px; line-height: 1.6;
       color: rgba(163, 158, 149, 0.7);
     }
     @media (min-width: 768px) {
       .footer { padding-bottom: 48px; }
-      .footer__grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+      .footer__grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
       .footer__legal { flex-direction: row; justify-content: space-between; }
     }
 
     /* ==================================================================
-       12. BOTÃO FLUTUANTE
+       12. BOTÃO FLUTUANTE DO WHATSAPP
        ================================================================== */
     .whatsapp-float {
       position: fixed;
-      right: 20px;
-      bottom: max(20px, env(safe-area-inset-bottom));
-      z-index: 40;
-      width: 56px; height: 56px;
-      display: flex; align-items: center; justify-content: center;
-      border-radius: 50%;
-      background: var(--ink);
-      border: 1px solid rgba(200, 178, 125, 0.6);
+      right: 16px;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 50;
+      height: 52px;
+      min-width: 52px;
+      padding: 0 15px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0;
+      border-radius: 999px;
+      background: rgba(13, 13, 14, 0.92);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(200, 178, 125, 0.5);
       color: var(--champ);
-      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6);
-      transition: background-color .4s var(--ease), color .4s var(--ease), transform .4s var(--ease), opacity .3s ease;
+      box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.7);
+      transition: opacity .5s var(--ease), transform .5s var(--ease), background-color .4s ease, color .4s ease, gap .5s var(--ease), border-color .4s ease;
     }
-    .whatsapp-float:hover { background: var(--champ); color: var(--ink); transform: translateY(-3px); }
-    .whatsapp-float__tip {
-      display: none;
-      position: absolute;
-      right: 68px;
+    .whatsapp-float svg { width: 21px; height: 21px; flex-shrink: 0; }
+    .whatsapp-float__label {
+      max-width: 0;
+      overflow: hidden;
       white-space: nowrap;
-      padding: 8px 14px;
-      background: var(--ink);
-      border: 1px solid rgba(200, 178, 125, 0.35);
-      color: var(--champ-soft);
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
+      transition: max-width .55s var(--ease);
+    }
+    .js .whatsapp-float:not(.is-visible), body.menu-open .whatsapp-float {
       opacity: 0;
-      transform: translateX(6px);
-      transition: opacity .35s ease, transform .35s var(--ease);
+      transform: translateY(16px);
       pointer-events: none;
     }
-    .whatsapp-float:hover .whatsapp-float__tip { opacity: 1; transform: none; }
-    @media (min-width: 768px) {
-      .whatsapp-float { right: 28px; bottom: max(28px, env(safe-area-inset-bottom)); }
-      .whatsapp-float__tip { display: block; }
+    @media (hover: hover) and (min-width: 768px) {
+      .whatsapp-float:hover { gap: 12px; padding: 0 22px 0 18px; background: var(--champ); color: var(--ink); border-color: var(--champ); }
+      .whatsapp-float:hover .whatsapp-float__label { max-width: 180px; }
     }
-    body.menu-open .whatsapp-float { opacity: 0; pointer-events: none; }
+    @media (min-width: 768px) {
+      .whatsapp-float { right: 28px; bottom: max(28px, env(safe-area-inset-bottom)); height: 54px; min-width: 54px; }
+    }
 
     /* ==================================================================
        13. MOVIMENTO
@@ -1050,11 +979,17 @@
     }
     .js [data-reveal].is-visible { opacity: 1; transform: none; }
     .js [data-reveal-delay="1"] { transition-delay: .12s; }
+    .hero-in { animation: heroIn 1.2s var(--ease) both; }
+    .hero-in--2 { animation-delay: .12s; }
+    .hero-in--3 { animation-delay: .24s; }
+    .hero-in--4 { animation-delay: .36s; }
+    @keyframes heroIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
         animation-duration: .01ms !important;
+        animation-delay: 0s !important;
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
         transition-delay: 0s !important;
@@ -1065,109 +1000,81 @@
 </head>
 <body>
 
-  <!-- BARRA INSTITUCIONAL -->
-  <div id="top-bar" class="topbar">
-    <div class="container topbar__inner">
-      <div class="topbar__info">
-        <span class="topbar__oab">OAB/RS</span>
-        <span class="topbar__sep" aria-hidden="true">•</span>
-        <span>Atendimento Presencial no RS e Digital em Todo o Brasil</span>
-      </div>
-      <a href="https://wa.me/5551999666808?text=Olá,%20preciso%20de%20atendimento%20jurídico%20com%20a%20Santos%20Pedron%20Advogados." target="_blank" rel="noopener noreferrer" class="topbar__plantao">
-        <span class="pulse" aria-hidden="true"></span>
-        <span>Plantão Criminal 24h: <strong>(51) 99966-6808</strong></span>
-      </a>
-    </div>
-  </div>
+  <!-- ================================================================ -->
+  <!-- CABEÇALHO                                                        -->
+  <!-- ================================================================ -->
+  <header id="main-header" class="site-header">
 
-  <!-- CABEÇALHO (alterna entre versão escura e clara conforme a seção) -->
-  <header id="main-header" class="site-header header-dark">
-    <div class="container header__inner">
-
-      <a href="#inicio" class="brand" aria-label="Santos Pedron Advogados — Início">
-        <!-- Logo oficial em PNG: aparece automaticamente quando assets/logo-santos-pedron.png for adicionado -->
-        <img data-src="assets/logo-santos-pedron.png" alt="" class="brand-official" />
-
-        <!-- Brasão vetorial SP (balança e louros) -->
-        <span class="brand-emblem" aria-hidden="true">
-          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#EADFC0"/>
-                <stop offset="50%" stop-color="#C8B27D"/>
-                <stop offset="100%" stop-color="#8F7A4A"/>
-              </linearGradient>
-              <linearGradient id="silverGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="48%" stop-color="#D4D7DC"/>
-                <stop offset="52%" stop-color="#989EA6"/>
-                <stop offset="100%" stop-color="#E5E8EB"/>
-              </linearGradient>
-              <linearGradient id="charcoalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#2B2B2B"/>
-                <stop offset="100%" stop-color="#121212"/>
-              </linearGradient>
-            </defs>
-            <path d="M36 96C20 84 14 64 19 42C21 33 26 25 32 19" stroke="url(#goldGrad)" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M84 96C100 84 106 64 101 42C99 33 94 25 88 19" stroke="url(#goldGrad)" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M36 96C46 101 56 102 68 99M84 96C74 101 64 102 52 99" stroke="url(#goldGrad)" stroke-width="2.4" stroke-linecap="round"/>
-            <ellipse cx="22" cy="76" rx="3.2" ry="7" transform="rotate(-35 22 76)" fill="url(#goldGrad)"/>
-            <ellipse cx="17" cy="60" rx="3.2" ry="7" transform="rotate(-15 17 60)" fill="url(#goldGrad)"/>
-            <ellipse cx="19" cy="43" rx="3.2" ry="7" transform="rotate(12 19 43)" fill="url(#goldGrad)"/>
-            <ellipse cx="26" cy="28" rx="3" ry="6.5" transform="rotate(32 26 28)" fill="url(#goldGrad)"/>
-            <ellipse cx="31" cy="89" rx="3" ry="6.5" transform="rotate(-55 31 89)" fill="url(#goldGrad)"/>
-            <ellipse cx="98" cy="76" rx="3.2" ry="7" transform="rotate(35 98 76)" fill="url(#goldGrad)"/>
-            <ellipse cx="103" cy="60" rx="3.2" ry="7" transform="rotate(15 103 60)" fill="url(#goldGrad)"/>
-            <ellipse cx="101" cy="43" rx="3.2" ry="7" transform="rotate(-12 101 43)" fill="url(#goldGrad)"/>
-            <ellipse cx="94" cy="28" rx="3" ry="6.5" transform="rotate(-32 94 28)" fill="url(#goldGrad)"/>
-            <ellipse cx="89" cy="89" rx="3" ry="6.5" transform="rotate(55 89 89)" fill="url(#goldGrad)"/>
-            <path d="M60 12L64 20H56L60 12Z" fill="url(#goldGrad)"/>
-            <rect x="58.2" y="19" width="3.6" height="68" fill="url(#goldGrad)"/>
-            <path d="M32 32C44 27 76 27 88 32" stroke="url(#goldGrad)" stroke-width="2.8" stroke-linecap="round"/>
-            <path d="M34 32L26 52M34 32L42 52" stroke="url(#goldGrad)" stroke-width="1.4"/>
-            <path d="M24 52C27 57 41 57 44 52H24Z" fill="url(#goldGrad)"/>
-            <path d="M86 32L78 52M86 32L94 52" stroke="url(#goldGrad)" stroke-width="1.4"/>
-            <path d="M76 52C79 57 93 57 96 52H76Z" fill="url(#goldGrad)"/>
-            <text id="logo-monogram" x="60" y="74" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="43" letter-spacing="-3" fill="url(#silverGrad)">SP</text>
-          </svg>
-        </span>
-
-        <span class="brand__text">
-          <span id="logo-title" class="brand__name">SANTOS PEDRON</span>
-          <span id="logo-sub" class="brand__sub">ADV.BR</span>
-        </span>
-      </a>
-
-      <nav id="desktop-nav" class="nav" aria-label="Navegação principal">
-        <a href="#inicio" class="nav-link">Início</a>
-        <a href="#sobre" class="nav-link">O Escritório</a>
-        <a href="#areas-humanizadas" class="nav-link">Família & Previdenciário</a>
-        <a href="#plantao-criminal" class="nav-link">Plantão Criminal 24h</a>
-        <a href="#contato" class="nav-link">Contato</a>
-      </nav>
-
-      <div class="header__actions">
-        <a href="#contato" id="header-cta" class="header-cta">
-          <i data-lucide="scale" class="icon-sm"></i>
-          <span>Agendar Consulta</span>
+    <!-- Barra institucional (tablet e desktop; no celular estas informações ficam no menu) -->
+    <div id="top-bar" class="topbar">
+      <div class="container topbar__inner">
+        <div class="topbar__info">
+          <span class="topbar__oab">OAB/RS</span>
+          <span class="topbar__sep" aria-hidden="true">•</span>
+          <span>Atendimento Presencial no RS e Digital em Todo o Brasil</span>
+        </div>
+        <a href="https://wa.me/5551999666808?text=Olá,%20preciso%20de%20atendimento%20jurídico%20com%20a%20Santos%20Pedron%20Advogados." target="_blank" rel="noopener noreferrer" class="topbar__plantao">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>Plantão Criminal 24h: <strong>(51) 99966-6808</strong></span>
         </a>
-        <button id="mobile-menu-btn" type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
-          <span class="icon-open"><i data-lucide="menu" class="icon"></i></span>
-          <span class="icon-close hidden"><i data-lucide="x" class="icon"></i></span>
-        </button>
+      </div>
+    </div>
+
+    <div class="header-bar">
+      <div class="container header__grid">
+
+        <nav id="desktop-nav" class="nav nav--left" aria-label="Navegação principal">
+          <a href="#inicio" class="nav-link">Início</a>
+          <a href="#sobre" class="nav-link">O Escritório</a>
+          <a href="#areas-humanizadas" class="nav-link">Família & Previdenciário</a>
+        </nav>
+
+        <!-- Logo oficial Santos Pedron (arquivo original em assets/logo-santos-pedron.png) -->
+        <a href="#inicio" class="brand" aria-label="Santos Pedron Advogados — Início">
+          <picture>
+            <source type="image/webp" srcset="assets/logo-santos-pedron-web.webp" />
+            <img src="assets/logo-santos-pedron-web.png" alt="Santos Pedron Advogados — ADV.BR" width="447" height="480" />
+          </picture>
+        </a>
+
+        <div class="header__right">
+          <nav class="nav" aria-label="Navegação principal (continuação)">
+            <a href="#plantao-criminal" class="nav-link">Plantão Criminal 24h</a>
+            <a href="#contato" class="nav-link">Contato</a>
+          </nav>
+          <a href="#contato" id="header-cta" class="header-cta">Agendar Consulta</a>
+          <button id="mobile-menu-btn" type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span class="menu-toggle__label">Menu</span>
+            <span class="menu-toggle__lines" aria-hidden="true"><span></span><span></span></span>
+          </button>
+        </div>
+
       </div>
     </div>
   </header>
 
   <!-- MENU MOBILE (tela cheia) -->
   <nav id="mobile-menu" class="mobile-menu hidden" aria-label="Navegação mobile">
-    <div class="mobile-menu__list">
-      <a href="#inicio" class="mobile-link">Início</a>
-      <a href="#sobre" class="mobile-link">O Escritório</a>
-      <a href="#areas-humanizadas" class="mobile-link">Direito de Família & Previdenciário</a>
-      <a href="#plantao-criminal" class="mobile-link">Plantão Criminal 24h</a>
+    <ol class="mobile-menu__list">
+      <li><a href="#inicio" class="mobile-link">Início</a></li>
+      <li><a href="#sobre" class="mobile-link">O Escritório</a></li>
+      <li><a href="#areas-humanizadas" class="mobile-link">Direito de Família & Previdenciário</a></li>
+      <li><a href="#plantao-criminal" class="mobile-link">Plantão Criminal 24h</a></li>
+    </ol>
+    <div class="mobile-menu__foot">
+      <a href="#contato" class="btn btn-champ mobile-link-cta">Falar com Advogado Agora</a>
+      <div class="mobile-menu__info">
+        <p><span class="mobile-menu__oab">OAB/RS</span> • Atendimento Presencial no RS e Digital em Todo o Brasil</p>
+        <a href="https://wa.me/5551999666808?text=Olá,%20preciso%20de%20atendimento%20jurídico%20com%20a%20Santos%20Pedron%20Advogados." target="_blank" rel="noopener noreferrer">
+          <i data-lucide="phone" class="icon-sm"></i>
+          <span>Plantão Criminal 24h: (51) 99966-6808</span>
+        </a>
+        <a href="https://www.instagram.com/pedron_adv/" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="instagram" class="icon-sm"></i>
+          <span>@pedron_adv</span>
+        </a>
+      </div>
     </div>
-    <a href="#contato" class="mobile-link mobile-link-cta">Falar com Advogado Agora</a>
   </nav>
 
   <main>
@@ -1176,59 +1083,64 @@
     <!-- 1. HERO                                                          -->
     <!-- ================================================================ -->
     <section id="inicio" data-theme="dark" class="hero on-dark">
-      <div class="hero__content">
-        <p class="eyebrow">Excelência na Advocacia • Compromisso com Seus Direitos</p>
+      <div class="hero__media">
+        <img
+          src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1600&q=85"
+          alt="Balança da Justiça e simbolismo jurídico — Santos Pedron Advogados"
+          width="1600" height="1800" fetchpriority="high" decoding="async"
+        />
+      </div>
 
-        <h1 class="display">
-          Seus direitos
-          <em class="accent">não tiram férias.</em>
-        </h1>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow hero-in">Excelência na Advocacia • Compromisso com Seus Direitos</p>
 
-        <p class="lead hero__lead">
-          Atuação jurídica estratégica, humanizada e sigilosa. Defesa imediata em urgências criminais 24 horas e acolhimento especializado para proteger sua família e seu patrimônio previdenciário.
-        </p>
+          <h1 class="display hero-in hero-in--2">
+            Seus direitos
+            <em class="accent">não tiram férias.</em>
+          </h1>
 
-        <div class="hero__actions">
-          <a href="https://wa.me/5551999666808?text=Olá%20Dr.%20Alexsandro,%20preciso%20de%20orientação%20jurídica%20urgente." target="_blank" rel="noopener noreferrer" class="btn btn-champ">
-            <i data-lucide="phone" class="icon-sm"></i>
-            <span>Plantão: (51) 99966-6808</span>
-          </a>
-          <a href="#areas-humanizadas" class="text-link">
-            <span>Conhecer Áreas de Atuação</span>
-            <i data-lucide="arrow-down-right" class="icon-sm"></i>
-          </a>
+          <p class="lead hero__lead hero-in hero-in--3">
+            Atuação jurídica estratégica, humanizada e sigilosa. Defesa imediata em urgências criminais 24 horas e acolhimento especializado para proteger sua família e seu patrimônio previdenciário.
+          </p>
+
+          <div class="hero__actions hero-in hero-in--4">
+            <a href="https://wa.me/5551999666808?text=Olá%20Dr.%20Alexsandro,%20preciso%20de%20orientação%20jurídica%20urgente." target="_blank" rel="noopener noreferrer" class="btn btn-champ">
+              <i data-lucide="phone" class="icon-sm"></i>
+              <span>Plantão: <span class="nowrap">(51) 99966-6808</span></span>
+            </a>
+            <a href="#areas-humanizadas" class="text-link">
+              <span>Conhecer Áreas de Atuação</span>
+              <i data-lucide="arrow-down-right" class="icon-sm"></i>
+            </a>
+          </div>
         </div>
+      </div>
 
-        <dl class="hero__stats">
-          <div>
+      <!-- Faixa de credibilidade -->
+      <div class="hero__band">
+        <dl class="container hero__band-grid">
+          <div class="stat">
             <dt>24h</dt>
             <dd>Plantão Criminal Imediato</dd>
           </div>
-          <div>
+          <div class="stat">
             <dt>OAB/RS</dt>
             <dd>Atuação Ética e Rigorosa</dd>
           </div>
-          <div>
+          <div class="stat">
             <dt>100%</dt>
             <dd>Atendimento Humanizado</dd>
           </div>
+          <div class="hero__caption">
+            <div>
+              <p class="hero__caption-label">Defesa & Segurança Jurídica</p>
+              <p class="hero__caption-name">SANTOS PEDRON ADV.BR</p>
+            </div>
+            <i data-lucide="shield-check" class="icon-lg"></i>
+          </div>
         </dl>
       </div>
-
-      <figure class="hero__media">
-        <img
-          src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1400&q=85"
-          alt="Balança da Justiça e simbolismo jurídico — Santos Pedron Advogados"
-          width="1400" height="1600" fetchpriority="high" decoding="async"
-        />
-        <figcaption class="hero__caption">
-          <div>
-            <p class="hero__caption-label">Defesa & Segurança Jurídica</p>
-            <p class="hero__caption-name">SANTOS PEDRON ADV.BR</p>
-          </div>
-          <i data-lucide="shield-check" class="icon-lg"></i>
-        </figcaption>
-      </figure>
     </section>
 
     <!-- ================================================================ -->
@@ -1241,8 +1153,11 @@
         <figure class="portrait" data-reveal>
           <span class="portrait__frame" aria-hidden="true"></span>
           <div class="portrait__slot">
-            <div class="portrait__placeholder" aria-hidden="true"><span>SP</span></div>
+            <div class="portrait__placeholder" aria-hidden="true">
+              <img src="assets/emblema-santos-pedron-360.png" alt="" width="360" height="360" loading="lazy" />
+            </div>
             <img
+              class="portrait__photo"
               src="assets/dr-alexsandro.jpg"
               alt="Dr. Alexsandro Pedron — Sócio-Fundador Santos Pedron Advogados"
               width="1200" height="1500" loading="lazy" decoding="async"
@@ -1271,19 +1186,25 @@
 
           <div class="pillars">
             <div class="pillar">
-              <i data-lucide="user-check" class="icon"></i>
-              <h3>Atendimento Direto</h3>
-              <p>Contato próximo e transparente diretamente com o advogado especialista.</p>
+              <span class="icon-ring"><i data-lucide="user-check" class="icon"></i></span>
+              <div>
+                <h3>Atendimento Direto</h3>
+                <p>Contato próximo e transparente diretamente com o advogado especialista.</p>
+              </div>
             </div>
             <div class="pillar">
-              <i data-lucide="shield" class="icon"></i>
-              <h3>Sigilo & Ética</h3>
-              <p>Discrição absoluta e compromisso integral com as prerrogativas legais.</p>
+              <span class="icon-ring"><i data-lucide="shield" class="icon"></i></span>
+              <div>
+                <h3>Sigilo & Ética</h3>
+                <p>Discrição absoluta e compromisso integral com as prerrogativas legais.</p>
+              </div>
             </div>
             <div class="pillar">
-              <i data-lucide="clock" class="icon"></i>
-              <h3>Agilidade Técnica</h3>
-              <p>Atuação rápida em medidas de urgência, liminares e defesas estratégicas.</p>
+              <span class="icon-ring"><i data-lucide="clock" class="icon"></i></span>
+              <div>
+                <h3>Agilidade Técnica</h3>
+                <p>Atuação rápida em medidas de urgência, liminares e defesas estratégicas.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -1399,7 +1320,7 @@
           </div>
 
           <div class="emergency" data-reveal data-reveal-delay="1">
-            <div class="emergency__icon"><i data-lucide="phone-forwarded" class="icon"></i></div>
+            <span class="icon-ring"><i data-lucide="phone-forwarded" class="icon"></i></span>
             <p class="emergency__label">Urgência em Delegacias e Presídios</p>
             <h3>Plantão Criminal: <span class="accent">ligue agora</span></h3>
             <p class="emergency__text">Acompanhamento imediato em delegacias, prisões em flagrante, audiências de custódia e pedidos de liberdade provisória.</p>
@@ -1413,19 +1334,28 @@
 
         <div class="steps" data-reveal>
           <div class="step">
-            <div class="step__head"><span class="step__num" aria-hidden="true">01</span><i data-lucide="triangle-alert" class="icon"></i></div>
-            <h3>Mantenha a Calma</h3>
-            <p>Não resista à abordagem policial e evite discussões exaltadas no local.</p>
+            <span class="icon-ring"><i data-lucide="triangle-alert" class="icon"></i></span>
+            <div>
+              <span class="step__num" aria-hidden="true">01</span>
+              <h3>Mantenha a Calma</h3>
+              <p>Não resista à abordagem policial e evite discussões exaltadas no local.</p>
+            </div>
           </div>
           <div class="step">
-            <div class="step__head"><span class="step__num" aria-hidden="true">02</span><i data-lucide="mic-off" class="icon"></i></div>
-            <h3>Direito ao Silêncio</h3>
-            <p>Garantia constitucional: você não é obrigado a produzir provas contra si mesmo.</p>
+            <span class="icon-ring"><i data-lucide="mic-off" class="icon"></i></span>
+            <div>
+              <span class="step__num" aria-hidden="true">02</span>
+              <h3>Direito ao Silêncio</h3>
+              <p>Garantia constitucional: você não é obrigado a produzir provas contra si mesmo.</p>
+            </div>
           </div>
           <div class="step">
-            <div class="step__head"><span class="step__num" aria-hidden="true">03</span><i data-lucide="scale" class="icon"></i></div>
-            <h3>Chame um Advogado</h3>
-            <p>Solicite imediatamente a presença de um advogado criminalista antes de depor.</p>
+            <span class="icon-ring"><i data-lucide="scale" class="icon"></i></span>
+            <div>
+              <span class="step__num" aria-hidden="true">03</span>
+              <h3>Chame um Advogado</h3>
+              <p>Solicite imediatamente a presença de um advogado criminalista antes de depor.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1449,20 +1379,18 @@
         <div class="form-card" data-reveal data-reveal-delay="1">
           <form id="whatsapp-form" onsubmit="sendToWhatsApp(event)" autocomplete="on">
             <div class="form-grid">
-              <div class="form-grid form-grid--2">
-                <div>
-                  <label for="client-name" class="field-label">Seu Nome Completo</label>
-                  <input type="text" id="client-name" name="name" autocomplete="name" maxlength="120" required placeholder="Ex: João da Silva" class="field" />
-                </div>
-                <div>
-                  <label for="client-area" class="field-label">Área de Atendimento</label>
-                  <select id="client-area" name="area" class="field">
-                    <option value="Plantão Criminal 24h (Urgência)">Plantão Criminal 24h (Urgência)</option>
-                    <option value="Direito de Família (Divórcio, Guarda, Pensão)">Direito de Família (Divórcio, Guarda, Pensão)</option>
-                    <option value="Direito Previdenciário (Aposentadoria, BPC, Revisão)">Direito Previdenciário (Aposentadoria, BPC, Revisão)</option>
-                    <option value="Outra Orientação Jurídica">Outra Orientação Jurídica</option>
-                  </select>
-                </div>
+              <div>
+                <label for="client-name" class="field-label">Seu Nome Completo</label>
+                <input type="text" id="client-name" name="name" autocomplete="name" maxlength="120" required placeholder="Ex: João da Silva" class="field" />
+              </div>
+              <div>
+                <label for="client-area" class="field-label">Área de Atendimento</label>
+                <select id="client-area" name="area" class="field">
+                  <option value="Plantão Criminal 24h (Urgência)">Plantão Criminal 24h (Urgência)</option>
+                  <option value="Direito de Família (Divórcio, Guarda, Pensão)">Direito de Família (Divórcio, Guarda, Pensão)</option>
+                  <option value="Direito Previdenciário (Aposentadoria, BPC, Revisão)">Direito Previdenciário (Aposentadoria, BPC, Revisão)</option>
+                  <option value="Outra Orientação Jurídica">Outra Orientação Jurídica</option>
+                </select>
               </div>
               <div>
                 <label for="client-message" class="field-label">Resumo da Situação (Sigiloso)</label>
@@ -1471,14 +1399,14 @@
             </div>
 
             <div class="form-foot">
-              <p class="form-note">
-                <i data-lucide="lock" class="icon-sm"></i>
-                <span>Atendimento protegido pelo sigilo profissional da advocacia.</span>
-              </p>
               <button type="submit" class="btn btn-ink">
                 <span>Enviar para o WhatsApp</span>
                 <i data-lucide="arrow-right" class="icon-sm btn-arrow"></i>
               </button>
+              <p class="form-note">
+                <i data-lucide="lock" class="icon-sm"></i>
+                <span>Atendimento protegido pelo sigilo profissional da advocacia.</span>
+              </p>
             </div>
           </form>
         </div>
@@ -1488,15 +1416,19 @@
 
   </main>
 
-  <!-- RODAPÉ -->
+  <!-- ================================================================ -->
+  <!-- RODAPÉ                                                           -->
+  <!-- ================================================================ -->
   <footer class="footer">
     <div class="container">
       <div class="footer__grid">
         <div>
-          <div class="footer__brand">
-            <span class="footer__name">SANTOS PEDRON</span>
-            <span class="footer__sub">ADV.BR</span>
-          </div>
+          <a href="#inicio" class="footer__logo" aria-label="Santos Pedron Advogados — voltar ao início">
+            <picture>
+              <source type="image/webp" srcset="assets/logo-santos-pedron-web.webp" />
+              <img src="assets/logo-santos-pedron-web.png" alt="Santos Pedron Advogados — ADV.BR" width="447" height="480" loading="lazy" />
+            </picture>
+          </a>
           <p class="footer__about">
             Escritório de advocacia comprometido com a defesa técnica de excelência, ética profissional e atendimento jurídico humanizado.
           </p>
@@ -1526,7 +1458,7 @@
             </li>
             <li>
               <i data-lucide="instagram" class="icon-sm"></i>
-              <span>@santospedron.adv.br</span>
+              <a href="https://www.instagram.com/pedron_adv/" target="_blank" rel="noopener noreferrer">@pedron_adv</a>
             </li>
           </ul>
         </div>
@@ -1541,8 +1473,8 @@
 
   <!-- BOTÃO FLUTUANTE DE WHATSAPP -->
   <a href="https://wa.me/5551999666808?text=Olá,%20vim%20pelo%20site%20Santos%20Pedron%20Advogados%20e%20gostaria%20de%20orientação." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" class="whatsapp-float">
-    <i data-lucide="message-circle" class="icon"></i>
-    <span class="whatsapp-float__tip">Plantão WhatsApp</span>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    <span class="whatsapp-float__label">Plantão WhatsApp</span>
   </a>
 
   <script>
@@ -1566,25 +1498,13 @@
       items.forEach(el => io.observe(el));
     })();
 
-    // Ícones Lucide (traço fino para acabamento refinado)
+    // Ícones Lucide (traço fino)
     if (window.lucide) {
       lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
     }
 
-    // Logo oficial: usa assets/logo-santos-pedron.png se existir; senão mantém o brasão vetorial.
-    (function loadOfficialLogo() {
-      const img = document.querySelector('.brand-official');
-      if (!img) return;
-      const probe = new Image();
-      probe.onload = () => {
-        img.src = probe.src;
-        img.alt = 'Santos Pedron Advogados';
-        document.body.classList.add('has-official-logo');
-      };
-      probe.src = img.dataset.src;
-    })();
-
     const header = document.getElementById('main-header');
+    const floatBtn = document.querySelector('.whatsapp-float');
 
     // Menu mobile em tela cheia
     const mobileBtn = document.getElementById('mobile-menu-btn');
@@ -1595,18 +1515,15 @@
       document.body.classList.toggle('menu-open', open);
       mobileBtn.setAttribute('aria-expanded', String(open));
       mobileBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-      mobileBtn.querySelector('.icon-open').classList.toggle('hidden', open);
-      mobileBtn.querySelector('.icon-close').classList.toggle('hidden', !open);
       if (open) {
-        mobileMenu.style.paddingTop = (header.getBoundingClientRect().bottom + 24) + 'px';
+        mobileMenu.style.paddingTop = (header.getBoundingClientRect().bottom + 16) + 'px';
       }
-      updateHeaderTheme();
     }
 
     mobileBtn.addEventListener('click', () => {
       setMobileMenu(mobileMenu.classList.contains('hidden'));
     });
-    document.querySelectorAll('.mobile-link').forEach(link => {
+    mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => setMobileMenu(false));
     });
     document.addEventListener('keydown', e => {
@@ -1615,7 +1532,7 @@
         mobileBtn.focus();
       }
     });
-    window.matchMedia('(min-width: 1100px)').addEventListener('change', e => {
+    window.matchMedia('(min-width: 1280px)').addEventListener('change', e => {
       if (e.matches) setMobileMenu(false);
     });
 
@@ -1658,30 +1575,22 @@
       }
     }
 
-    // Cabeçalho: versão escura sobre seções escuras, versão clara sobre seções claras.
+    // Cabeçalho compacto ao rolar, link ativo no menu e botão flutuante
     const themedSections = document.querySelectorAll('section[data-theme]');
-    const navLinks = document.querySelectorAll('.nav-link, .mobile-link:not(.mobile-link-cta)');
+    const navLinks = document.querySelectorAll('.nav-link, .mobile-link');
 
-    function updateHeaderTheme() {
-      const headerBottom = header.getBoundingClientRect().bottom;
-      const menuOpen = document.body.classList.contains('menu-open');
-      let activeTheme = 'dark';
+    function updateHeader() {
+      const y = window.scrollY;
+      header.classList.toggle('is-scrolled', y > 24);
+      floatBtn.classList.toggle('is-visible', y > window.innerHeight * 0.55);
+
       let activeId = null;
-
       themedSections.forEach(section => {
         const rect = section.getBoundingClientRect();
-        if (rect.top <= headerBottom && rect.bottom >= headerBottom) {
-          activeTheme = section.getAttribute('data-theme');
-        }
         if (rect.top <= window.innerHeight * 0.4 && rect.bottom > window.innerHeight * 0.4) {
           activeId = section.id;
         }
       });
-      if (menuOpen) activeTheme = 'dark';
-
-      header.classList.toggle('header-light', activeTheme === 'light');
-      header.classList.toggle('header-dark', activeTheme !== 'light');
-
       navLinks.forEach(link => {
         link.classList.toggle('is-active', activeId !== null && link.getAttribute('href') === '#' + activeId);
       });
@@ -1692,14 +1601,14 @@
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
-        updateHeaderTheme();
+        updateHeader();
         ticking = false;
       });
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
-    window.addEventListener('load', updateHeaderTheme);
-    updateHeaderTheme();
+    window.addEventListener('load', updateHeader);
+    updateHeader();
   </script>
 </body>
 </html>
