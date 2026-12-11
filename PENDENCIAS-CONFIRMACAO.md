@@ -29,5 +29,8 @@ Todos os textos abaixo foram **mantidos exatamente como no original**. Confirme 
 - [ ] As demais imagens (balança, atendimento, casal, tribunal) são do **Unsplash** e são carregadas de lá. Confirmar se devem ser mantidas ou trocadas por fotos próprias.
 
 ## Técnico (antes de ir ao ar)
-- [ ] O Tailwind é carregado pelo CDN de desenvolvimento (`cdn.tailwindcss.com`), que exibe um aviso no console e não é recomendado para produção. Quando o conteúdo estiver aprovado, dá para gerar um CSS estático sem mudar a aparência.
-- [ ] A fonte Playfair Display é carregada, mas não é usada em nenhum texto (isso já acontecia no original).
+- [x] Tailwind via CDN removido: o site agora usa CSS próprio, pronto para produção.
+- [ ] Ícones (Lucide) e fontes (Google Fonts) ainda vêm de CDNs externos. Funciona bem, mas podem ser hospedados localmente se preferirem não depender de terceiros.
+
+## Decisão de design para aprovar
+- [ ] Os títulos deixaram de ser escritos em CAIXA ALTA e passaram para grafia normal (ex.: "Seus direitos não tiram férias."). As palavras são idênticas às do original; mudou só a capitalização. Se preferirem voltar às maiúsculas em algum título, é um ajuste simples.
