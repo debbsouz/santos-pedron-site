@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santos Pedron Advogados | Excelência e Advocacia Humanizada</title>
+  <meta name="description" content="Santos Pedron Adv.br — Defesa estratégica e atendimento jurídico humanizado em Direito Criminal (Plantão 24h), Direito de Família e Direito Previdenciário. OAB/RS." />
+  <meta name="theme-color" content="#121212" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- Logo oficial (adicionar o arquivo em assets/logo-santos-pedron.png) -->
+  <link rel="icon" type="image/png" href="assets/logo-santos-pedron.png" />
+
+  <!-- Marca o documento como "JS ativo" para animações discretas de entrada -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Google Fonts: Cinzel (Autoridade), Playfair Display (Editorial) & Plus Jakarta Sans (Legibilidade) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons (versão fixada para evitar quebra de ícones em atualizações) -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#121212',
+            charcoal: '#1A1A1A',
+            graphite: '#1E1E1E',
+            marble: '#F8F7F4',
+            alabaster: '#F1EFEA',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#E8C968',
+              dark: '#B59428',
+              antique: '#C5A059',
+              muted: 'rgba(212, 175, 55, 0.16)'
+            },
+            silver: {
+              DEFAULT: '#C0C0C0',
+              bright: '#E5E8EB',
+              slate: '#8E8E93'
+            }
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'serif'],
+            editorial: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ================================================================ */
+    /* Base tipográfica e navegação                                      */
+    /* ================================================================ */
+    html {
+      scroll-padding-top: 84px;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      text-rendering: optimizeLegibility;
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+
+    /* Foco visível e elegante para navegação por teclado */
+    :focus { outline: none; }
+    :focus-visible {
+      outline: 2px solid #D4AF37;
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* Texturas e Acabamentos Metálicos do Manual de Marca */
+    .bg-obsidian-radial {
+      background: radial-gradient(circle at 72% 38%, #222222 0%, #141414 55%, #0D0D0D 100%);
+    }
+
+    .bg-marble-texture {
+      background-color: #F8F7F4;
+      background-image:
+        radial-gradient(at 15% 20%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+        radial-gradient(at 85% 80%, rgba(192, 192, 192, 0.09) 0px, transparent 50%),
+        linear-gradient(125deg, rgba(255,255,255,0.8) 0%, rgba(241,239,234,0.4) 50%, rgba(255,255,255,0.7) 100%);
+    }
+
+    /* Texto Ouro Metálico */
+    .text-gold-metallic {
+      background: linear-gradient(135deg, #F3DFA2 0%, #D4AF37 45%, #AA821C 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Texto Prata Escovado (Versão 01 do Manual) */
+    .text-brushed-silver {
+      background: linear-gradient(180deg, #FFFFFF 0%, #D8DCE0 45%, #9FA4AA 55%, #E2E5E9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.6));
+    }
+
+    /* Filete dourado decorativo (divisores editoriais) */
+    .gold-rule {
+      background: linear-gradient(90deg, transparent 0%, #D4AF37 50%, transparent 100%);
+    }
+
+    /* ================================================================ */
+    /* Botões                                                           */
+    /* ================================================================ */
+
+    /* Botão Pílula Oficial dos Posts */
+    .btn-pill-gold {
+      background: linear-gradient(180deg, #1D1D1D 0%, #101010 100%);
+      border: 1.5px solid #D4AF37;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12), 0 12px 28px -8px rgba(0, 0, 0, 0.8);
+      transition: background 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-pill-gold:hover {
+      background: linear-gradient(135deg, #D4AF37 0%, #B59428 100%);
+      color: #121212 !important;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18), 0 14px 34px -10px rgba(212, 175, 55, 0.55);
+      transform: translateY(-2px);
+    }
+    .btn-pill-gold:active { transform: translateY(0); }
+
+    .btn-pill-gold:hover .btn-icon {
+      color: #121212 !important;
+    }
+
+    /* Botão escuro sobre fundos claros (Carvão & Ouro) */
+    .btn-dark-gold {
+      box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.35), 0 12px 26px -12px rgba(0, 0, 0, 0.45);
+      transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-dark-gold:hover {
+      box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.9), 0 16px 30px -12px rgba(181, 148, 40, 0.6);
+      transform: translateY(-2px);
+    }
+    .btn-dark-gold:active { transform: translateY(0); }
+
+    /* Botão contorno secundário (Hero) */
+    .btn-outline-silver {
+      transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    }
+    .btn-outline-silver:hover { background-color: rgba(212, 175, 55, 0.06); }
+    .btn-outline-silver:hover svg { transform: translate(2px, 2px); }
+    .btn-outline-silver svg { transition: transform 0.3s ease; }
+
+    /* ================================================================ */
+    /* Molduras                                                         */
+    /* ================================================================ */
+
+    /* Moldura Chanfrada dos Posts */
+    .chamfered-frame {
+      position: relative;
+    }
+    .chamfered-frame::before {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+      pointer-events: none;
+      z-index: 20;
+    }
+    @media (max-width: 400px) {
+      .chamfered-frame::before { inset: -7px; }
+    }
+
+    /* Espaço reservado para a fotografia oficial do Dr. Alexsandro */
+    .portrait-slot {
+      background:
+        radial-gradient(circle at 50% 38%, rgba(212, 175, 55, 0.10) 0%, transparent 60%),
+        linear-gradient(160deg, #1E1E1E 0%, #121212 100%);
+    }
+    .portrait-slot img { transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (hover: hover) {
+      .portrait-wrap:hover .portrait-slot img { transform: scale(1.02); }
+    }
+
+    /* ================================================================ */
+    /* Cards                                                            */
+    /* ================================================================ */
+    .card-refined {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, box-shadow 0.45s ease, background-color 0.45s ease;
+    }
+    @media (hover: hover) {
+      .card-refined:hover {
+        transform: translateY(-3px);
+        border-color: rgba(197, 160, 89, 0.7);
+        box-shadow: 0 18px 36px -20px rgba(0, 0, 0, 0.25);
+      }
+      .card-refined.card-dark:hover {
+        border-color: rgba(212, 175, 55, 0.6);
+        box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(212, 175, 55, 0.12);
+      }
+    }
+
+    /* ================================================================ */
+    /* Cabeçalho — transição entre Tema Escuro e Tema Claro             */
+    /* ================================================================ */
+    #main-header {
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    #main-header.header-dark {
+      background-color: rgba(18, 18, 18, 0.92);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+    #main-header.header-dark.is-scrolled {
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.7);
+    }
+    #main-header.header-light {
+      background-color: rgba(248, 247, 244, 0.96);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(197, 155, 39, 0.3);
+      box-shadow: 0 4px 24px -6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Logo — Versão 03 (Fundo Claro) */
+    #logo-title, #logo-sub, #logo-monogram { transition: color 0.35s ease, fill 0.35s ease, filter 0.35s ease; }
+    #main-header.header-light #logo-title {
+      background: linear-gradient(180deg, #2B2B2B 0%, #121212 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: none;
+    }
+    #main-header.header-light #logo-sub { color: #B59428; }
+    #main-header.header-light #logo-monogram { fill: url(#charcoalGrad); }
+
+    /* Logo oficial (PNG) — exibida automaticamente quando o arquivo existir */
+    .brand-official { display: none; }
+    .has-official-logo .brand-official { display: block; }
+    .has-official-logo .brand-emblem { display: none; }
+
+    /* Links da navegação desktop */
+    .nav-link {
+      position: relative;
+      padding: 0.35rem 0;
+      color: #E5E8EB;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+      transform: scaleX(0);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link:hover, .nav-link.is-active { color: #E8C968; }
+    .nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); }
+    #main-header.header-light .nav-link { color: #1A1A1A; }
+    #main-header.header-light .nav-link:hover,
+    #main-header.header-light .nav-link.is-active { color: #B59428; }
+
+    /* CTA do cabeçalho */
+    .header-cta {
+      border: 1px solid #D4AF37;
+      color: #D4AF37;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .header-cta:hover {
+      background-color: #D4AF37;
+      color: #121212;
+      box-shadow: 0 8px 22px -8px rgba(212, 175, 55, 0.55);
+    }
+    #main-header.header-light .header-cta {
+      background-color: #1A1A1A;
+      border-color: #1A1A1A;
+      color: #D4AF37;
+    }
+    #main-header.header-light .header-cta:hover {
+      background-color: #D4AF37;
+      border-color: #D4AF37;
+      color: #121212;
+    }
+
+    /* Botão do menu mobile */
+    .menu-toggle {
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: #D4AF37;
+      transition: border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+    }
+    .menu-toggle:hover { border-color: rgba(212, 175, 55, 0.7); background-color: rgba(212, 175, 55, 0.06); }
+    #main-header.header-light .menu-toggle { border-color: rgba(181, 148, 40, 0.45); color: #B59428; }
+
+    /* Menu mobile */
+    #mobile-menu { border-top: 1px solid rgba(212, 175, 55, 0.2); }
+    #mobile-menu:not(.hidden) { animation: menuDrop 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes menuDrop {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mobile-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0.25rem;
+      color: #E5E8EB;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: color 0.25s ease, padding-left 0.3s ease;
+    }
+    .mobile-link:hover, .mobile-link.is-active { color: #E8C968; padding-left: 0.5rem; }
+    .mobile-link.mobile-link-cta { color: #D4AF37; font-weight: 600; border-bottom: 0; }
+    #main-header.header-light .mobile-link { color: #1A1A1A; border-bottom-color: rgba(0, 0, 0, 0.06); }
+    #main-header.header-light .mobile-link:hover,
+    #main-header.header-light .mobile-link.is-active,
+    #main-header.header-light .mobile-link.mobile-link-cta { color: #B59428; }
+    #main-header.header-light #mobile-menu { border-top-color: rgba(181, 148, 40, 0.3); }
+
+    /* ================================================================ */
+    /* Abas Família / Previdenciário                                    */
+    /* ================================================================ */
+    .tab-btn {
+      background-color: #FFFFFF;
+      color: #1A1A1A;
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .tab-btn:hover { border-color: #1A1A1A; }
+    .tab-btn[aria-selected="true"] {
+      background-color: #1A1A1A;
+      color: #D4AF37;
+      border-color: #1A1A1A;
+      box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(212, 175, 55, 0.25);
+    }
+
+    /* Animação suave de entrada */
+    .fade-in-panel {
+      animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================================================================ */
+    /* Formulário                                                       */
+    /* ================================================================ */
+    .field {
+      border-radius: 2px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .field::placeholder { color: rgba(26, 26, 26, 0.42); }
+    .field:hover { border-color: rgba(197, 160, 89, 0.75); }
+    .field:focus {
+      border-color: #1A1A1A;
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+    }
+    select.field {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 2.75rem;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23B59428' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+    }
+    textarea.field { resize: vertical; min-height: 7.5rem; }
+
+    /* ================================================================ */
+    /* Detalhes                                                         */
+    /* ================================================================ */
+
+    /* Pulso discreto do indicador de plantão */
+    .pulse-soft { animation: pulseSoft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+    @keyframes pulseSoft {
+      0% { transform: scale(1); opacity: 0.7; }
+      75%, 100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    /* Botão flutuante */
+    .whatsapp-float {
+      bottom: max(1.25rem, env(safe-area-inset-bottom));
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .whatsapp-float:hover { transform: translateY(-3px); box-shadow: 0 14px 34px -8px rgba(212, 175, 55, 0.45); }
+
+    /* Entrada discreta dos blocos ao rolar */
+    .js [data-reveal] {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+    /* Respeita usuários que preferem menos movimento */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .js [data-reveal] { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white font-sans antialiased selection:bg-gold selection:text-obsidian overflow-x-hidden">
+
+  <!-- TOP BAR INSTITUCIONAL (Fundo #0D0D0D) -->
+  <div id="top-bar" class="bg-[#0A0A0A] border-b border-gold/20 text-[11px] sm:text-xs py-2 px-4 sm:px-8 relative z-50">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-2 text-silver text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <span class="text-gold font-semibold tracking-wider">OAB/RS</span>
+        <span class="text-white/20" aria-hidden="true">•</span>
+        <span class="tracking-wide">Atendimento Presencial no RS e Digital em Todo o Brasil</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://wa.me/5551999666808?text=Olá,%20preciso%20de%20atendimento%20jurídico%20com%20a%20Santos%20Pedron%20Advogados." target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-gold-light hover:text-white transition-colors font-medium">
+          <span class="relative flex w-2 h-2" aria-hidden="true">
+            <span class="pulse-soft absolute inline-flex w-full h-full rounded-full bg-gold"></span>
+            <span class="relative inline-flex w-2 h-2 rounded-full bg-gold"></span>
+          </span>
+          <span>Plantão Criminal 24h: <strong class="text-white font-semibold tracking-wide">(51) 99966-6808</strong></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER DINÂMICO (Alterna automaticamente entre Versão 01 e Versão 03 do Manual) -->
+  <header id="main-header" class="sticky top-0 z-40 header-dark py-3 sm:py-3.5 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+
+      <!-- LOGOMARCA OFICIAL (Variação Dinâmica conforme Manual de Identidade) -->
+      <a href="#inicio" class="flex items-center gap-3 sm:gap-3.5 group min-w-0" aria-label="Santos Pedron Advogados — Início">
+
+        <!-- Logo oficial em PNG: aparece automaticamente quando assets/logo-santos-pedron.png for adicionado -->
+        <img data-src="assets/logo-santos-pedron.png" alt="" class="brand-official h-11 sm:h-14 w-auto max-w-[64px] object-contain shrink-0" />
+
+        <!-- Brasão Vetorial SP com Balança e Louros -->
+        <div class="brand-emblem relative w-11 h-11 sm:w-14 sm:h-14 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F6E29F"/>
+                <stop offset="50%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#9E7B1C"/>
+              </linearGradient>
+              <linearGradient id="silverGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="48%" stop-color="#D4D7DC"/>
+                <stop offset="52%" stop-color="#989EA6"/>
+                <stop offset="100%" stop-color="#E5E8EB"/>
+              </linearGradient>
+              <linearGradient id="charcoalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#2B2B2B"/>
+                <stop offset="100%" stop-color="#121212"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Coroa de Louros Esquerda e Direita (Ouro Metálico) -->
+            <path d="M36 96C20 84 14 64 19 42C21 33 26 25 32 19" stroke="url(#goldGrad)" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M84 96C100 84 106 64 101 42C99 33 94 25 88 19" stroke="url(#goldGrad)" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Folhas de Louro Estilizadas -->
+            <path d="M36 96C46 101 56 102 68 99M84 96C74 101 64 102 52 99" stroke="url(#goldGrad)" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="22" cy="76" rx="3.2" ry="7" transform="rotate(-35 22 76)" fill="url(#goldGrad)"/>
+            <ellipse cx="17" cy="60" rx="3.2" ry="7" transform="rotate(-15 17 60)" fill="url(#goldGrad)"/>
+            <ellipse cx="19" cy="43" rx="3.2" ry="7" transform="rotate(12 19 43)" fill="url(#goldGrad)"/>
+            <ellipse cx="26" cy="28" rx="3" ry="6.5" transform="rotate(32 26 28)" fill="url(#goldGrad)"/>
+            <ellipse cx="31" cy="89" rx="3" ry="6.5" transform="rotate(-55 31 89)" fill="url(#goldGrad)"/>
+
+            <ellipse cx="98" cy="76" rx="3.2" ry="7" transform="rotate(35 98 76)" fill="url(#goldGrad)"/>
+            <ellipse cx="103" cy="60" rx="3.2" ry="7" transform="rotate(15 103 60)" fill="url(#goldGrad)"/>
+            <ellipse cx="101" cy="43" rx="3.2" ry="7" transform="rotate(-12 101 43)" fill="url(#goldGrad)"/>
+            <ellipse cx="94" cy="28" rx="3" ry="6.5" transform="rotate(-32 94 28)" fill="url(#goldGrad)"/>
+            <ellipse cx="89" cy="89" rx="3" ry="6.5" transform="rotate(55 89 89)" fill="url(#goldGrad)"/>
+
+            <!-- Pilar Central e Balança da Justiça -->
+            <path d="M60 12L64 20H56L60 12Z" fill="url(#goldGrad)"/>
+            <rect x="58.2" y="19" width="3.6" height="68" fill="url(#goldGrad)"/>
+            <path d="M32 32C44 27 76 27 88 32" stroke="url(#goldGrad)" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- Prato Esquerdo -->
+            <path d="M34 32L26 52M34 32L42 52" stroke="url(#goldGrad)" stroke-width="1.4"/>
+            <path d="M24 52C27 57 41 57 44 52H24Z" fill="url(#goldGrad)"/>
+            <!-- Prato Direito -->
+            <path d="M86 32L78 52M86 32L94 52" stroke="url(#goldGrad)" stroke-width="1.4"/>
+            <path d="M76 52C79 57 93 57 96 52H76Z" fill="url(#goldGrad)"/>
+
+            <!-- Monograma SP (Alterna entre Prata Escovado no Escuro e Carvão no Claro) -->
+            <text id="logo-monogram" x="60" y="74" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="43" letter-spacing="-3" fill="url(#silverGrad)">SP</text>
+          </svg>
+        </div>
+
+        <!-- Tipografia da Marca -->
+        <div class="flex flex-col min-w-0">
+          <span id="logo-title" class="font-serif font-bold text-[15px] min-[380px]:text-lg sm:text-xl tracking-[0.14em] leading-none text-brushed-silver whitespace-nowrap">
+            SANTOS PEDRON
+          </span>
+          <div class="flex items-center gap-2 mt-1.5">
+            <span class="h-px flex-1 bg-gold/80"></span>
+            <span id="logo-sub" class="font-serif text-[10px] sm:text-[11px] font-semibold tracking-[0.28em] text-gold">
+              ADV.BR
+            </span>
+            <span class="h-px flex-1 bg-gold/80"></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- NAVEGAÇÃO DESKTOP -->
+      <nav id="desktop-nav" aria-label="Navegação principal" class="hidden lg:flex items-center gap-7 xl:gap-9 text-[13px] xl:text-sm font-medium tracking-wide">
+        <a href="#inicio" class="nav-link">Início</a>
+        <a href="#sobre" class="nav-link">O Escritório</a>
+        <a href="#areas-humanizadas" class="nav-link">Família & Previdenciário</a>
+        <a href="#plantao-criminal" class="nav-link">Plantão Criminal 24h</a>
+        <a href="#contato" class="nav-link">Contato</a>
+      </nav>
+
+      <!-- CTA HEADER -->
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="#contato" id="header-cta" class="header-cta hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[11px] xl:text-xs font-bold tracking-[0.12em] uppercase">
+          <i data-lucide="scale" class="w-3.5 h-3.5"></i>
+          <span>Agendar Consulta</span>
+        </a>
+        <!-- Botão Menu Mobile -->
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu" class="menu-toggle lg:hidden p-2 rounded-lg">
+          <span class="icon-open"><i data-lucide="menu" class="w-6 h-6"></i></span>
+          <span class="icon-close hidden"><i data-lucide="x" class="w-6 h-6"></i></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MENU MOBILE EXPANSÍVEL -->
+    <nav id="mobile-menu" aria-label="Navegação mobile" class="hidden lg:hidden max-w-7xl mx-auto mt-3 pt-1 flex flex-col text-sm">
+      <a href="#inicio" class="mobile-link">Início</a>
+      <a href="#sobre" class="mobile-link">O Escritório</a>
+      <a href="#areas-humanizadas" class="mobile-link">Direito de Família & Previdenciário</a>
+      <a href="#plantao-criminal" class="mobile-link">Plantão Criminal 24h</a>
+      <a href="#contato" class="mobile-link mobile-link-cta">Falar com Advogado Agora</a>
+    </nav>
+  </header>
+
+  <main>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO 1: HERO SECTION (Tema Escuro — Versão 01 Prata & Ouro)          -->
+  <!-- ===================================================================== -->
+  <section id="inicio" data-theme="dark" class="relative bg-obsidian-radial min-h-[88vh] flex items-center py-14 sm:py-24 px-4 sm:px-8 overflow-hidden border-b border-gold/30">
+
+    <!-- Linhas Geométricas Douradas de Canto (Identidade Visual dos Posts) -->
+    <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-45" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="-50" y1="160" x2="360" y2="-40" stroke="#D4AF37" stroke-width="1"/>
+      <line x1="-20" y1="520" x2="290" y2="840" stroke="#D4AF37" stroke-width="1"/>
+      <line x1="1120" y1="-30" x2="1490" y2="290" stroke="#D4AF37" stroke-width="1"/>
+      <line x1="1180" y1="830" x2="1480" y2="540" stroke="#D4AF37" stroke-width="1"/>
+    </svg>
+
+    <!-- Marca d'água SP Gigante Sutil ao Fundo -->
+    <div class="absolute right-[8%] top-1/2 -translate-y-1/2 pointer-events-none select-none opacity-[0.035]" aria-hidden="true">
+      <span class="font-serif font-bold text-[260px] sm:text-[460px] text-gold leading-none">SP</span>
+    </div>
+
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center relative z-10">
+
+      <!-- Coluna Esquerda: Conteúdo de Autoridade -->
+      <div class="lg:col-span-7 space-y-6 sm:space-y-7">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-graphite/90 border border-gold/35 max-w-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>
+          <span class="text-[10px] min-[380px]:text-[11px] sm:text-xs font-semibold tracking-[0.16em] sm:tracking-[0.2em] text-gold uppercase">
+            Excelência na Advocacia • Compromisso com Seus Direitos
+          </span>
+        </div>
+
+        <h1 class="font-serif font-bold text-[2.15rem] min-[400px]:text-4xl sm:text-5xl lg:text-[58px] xl:text-[62px] leading-[1.1] tracking-tight">
+          <span class="text-gold-metallic block">SEUS DIREITOS</span>
+          <span class="text-white block mt-1">NÃO TIRAM FÉRIAS.</span>
+        </h1>
+
+        <span class="block w-20 h-px bg-gradient-to-r from-gold to-transparent" aria-hidden="true"></span>
+
+        <p class="text-silver-bright/90 text-base sm:text-lg max-w-xl leading-relaxed font-light">
+          Atuação jurídica estratégica, humanizada e sigilosa. Defesa imediata em urgências criminais 24 horas e acolhimento especializado para proteger sua família e seu patrimônio previdenciário.
+        </p>
+
+        <!-- Botões de Ação -->
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+          <a href="https://wa.me/5551999666808?text=Olá%20Dr.%20Alexsandro,%20preciso%20de%20orientação%20jurídica%20urgente." target="_blank" rel="noopener noreferrer" class="btn-pill-gold px-7 py-4 rounded-full inline-flex items-center justify-center gap-3 text-white font-bold text-sm tracking-wider uppercase">
+            <i data-lucide="phone-call" class="btn-icon w-4 h-4 text-gold transition-colors"></i>
+            <span>PLANTÃO: (51) 99966-6808</span>
+          </a>
+
+          <a href="#areas-humanizadas" class="btn-outline-silver px-6 py-4 rounded-full inline-flex items-center justify-center gap-2 text-silver-bright hover:text-gold border border-white/15 hover:border-gold/50 text-sm font-medium">
+            <span>Conhecer Áreas de Atuação</span>
+            <i data-lucide="arrow-down-right" class="w-4 h-4 text-gold"></i>
+          </a>
+        </div>
+
+        <!-- Selos de Credibilidade -->
+        <div class="pt-6 border-t border-white/10 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg">
+          <div>
+            <p class="font-serif text-gold text-lg min-[400px]:text-xl sm:text-2xl font-bold">24h</p>
+            <p class="text-[11px] sm:text-xs text-silver mt-1 leading-snug">Plantão Criminal Imediato</p>
+          </div>
+          <div class="border-l border-white/10 pl-3 sm:pl-6">
+            <p class="font-serif text-silver-bright text-lg min-[400px]:text-xl sm:text-2xl font-bold">OAB/RS</p>
+            <p class="text-[11px] sm:text-xs text-silver mt-1 leading-snug">Atuação Ética e Rigorosa</p>
+          </div>
+          <div class="border-l border-white/10 pl-3 sm:pl-6">
+            <p class="font-serif text-gold text-lg min-[400px]:text-xl sm:text-2xl font-bold">100%</p>
+            <p class="text-[11px] sm:text-xs text-silver mt-1 leading-snug">Atendimento Humanizado</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Imagem Conceitual de Justiça com Acabamento Dourado & Prata -->
+      <div class="lg:col-span-5 relative">
+        <div class="chamfered-frame mx-auto max-w-md lg:max-w-none">
+          <div class="relative rounded-sm overflow-hidden border border-gold/40 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] bg-graphite">
+            <img
+              src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=85"
+              alt="Balança da Justiça e simbolismo jurídico — Santos Pedron Advogados"
+              width="900" height="1100" fetchpriority="high" decoding="async"
+              class="w-full h-[380px] sm:h-[490px] object-cover object-center brightness-90 contrast-110"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent"></div>
+
+            <!-- Card Flutuante Sobreposto na Imagem -->
+            <div class="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 bg-obsidian/90 backdrop-blur-md border border-gold/40 p-4 rounded-sm">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-[10px] tracking-[0.2em] text-gold uppercase font-semibold">Defesa & Segurança Jurídica</p>
+                  <p class="font-serif text-sm sm:text-base text-white mt-1 tracking-wide">SANTOS PEDRON ADV.BR</p>
+                </div>
+                <div class="w-9 h-9 rounded-full bg-gold/15 border border-gold/50 flex items-center justify-center text-gold shrink-0">
+                  <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO 2: O ESCRITÓRIO & SÓCIO-FUNDADOR (Tema Claro — Versão 03 Logo)  -->
+  <!-- ===================================================================== -->
+  <section id="sobre" data-theme="light" class="bg-marble-texture text-charcoal py-16 sm:py-28 px-4 sm:px-8 relative border-b border-gold-antique/30">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Moldura Editorial Externa Sutil -->
+      <div data-reveal class="border border-gold-antique/40 bg-white/80 backdrop-blur-sm p-6 sm:p-12 lg:p-16 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.08)] relative">
+
+        <!-- Cantoneiras Douradas -->
+        <span class="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-gold-antique" aria-hidden="true"></span>
+        <span class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-gold-antique" aria-hidden="true"></span>
+        <span class="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-gold-antique" aria-hidden="true"></span>
+        <span class="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-gold-antique" aria-hidden="true"></span>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+          <!-- Foto Oficial do Advogado
+               Arquivo: assets/dr-alexsandro.jpg — proporção recomendada 4:5 (ex.: 1200 × 1500 px), retrato vertical.
+               Enquanto o arquivo não existir, exibe uma moldura institucional com o monograma SP. -->
+          <div class="lg:col-span-5">
+            <div class="portrait-wrap relative max-w-sm sm:max-w-md mx-auto lg:max-w-none">
+              <div class="absolute -inset-3 border border-gold-antique/50 translate-x-2 translate-y-2 pointer-events-none" aria-hidden="true"></div>
+              <div class="portrait-slot relative z-10 w-full aspect-[4/5] overflow-hidden shadow-lg">
+                <!-- Moldura de espera (sem fotografia genérica) -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center gap-5" aria-hidden="true">
+                  <span class="absolute inset-4 sm:inset-5 border border-gold/25"></span>
+                  <span class="font-serif font-bold text-[96px] sm:text-[120px] leading-none text-gold-metallic opacity-80 tracking-tight">SP</span>
+                  <span class="w-16 h-px gold-rule"></span>
+                </div>
+                <img
+                  src="assets/dr-alexsandro.jpg"
+                  alt="Dr. Alexsandro Pedron — Sócio-Fundador Santos Pedron Advogados"
+                  width="1200" height="1500" loading="lazy" decoding="async"
+                  onerror="this.remove()"
+                  class="absolute inset-0 w-full h-full object-cover object-top"
+                />
+              </div>
+              <div class="relative z-20 -mt-8 mx-4 bg-charcoal text-white px-5 py-4 border-l-4 border-gold shadow-xl">
+                <p class="font-serif text-sm sm:text-base tracking-wider text-gold-light font-semibold">DR. ALEXSANDRO PEDRON</p>
+                <p class="text-xs text-silver mt-1 tracking-wide">Sócio-Fundador • OAB/RS</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Narrativa Institucional e Pilares -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-[1.5px] bg-gold-antique"></span>
+              <span class="text-xs font-bold tracking-[0.22em] text-gold-dark uppercase">Sobre o Escritório</span>
+            </div>
+
+            <h2 class="font-serif font-bold text-[1.7rem] min-[400px]:text-3xl sm:text-4xl text-charcoal leading-[1.2] sm:leading-tight">
+              UMA TRAJETÓRIA DEDICADA A <span class="text-gold-dark">PROTEGER O QUE É SEU</span> POR DIREITO.
+            </h2>
+
+            <p class="text-charcoal/80 text-base sm:text-lg leading-relaxed">
+              Na <strong class="font-semibold text-charcoal">Santos Pedron Advogados</strong>, acreditamos que por trás de cada processo existe uma história de vida, uma família ou uma liberdade que precisa ser defendida com absoluto rigor técnico e sensibilidade humana.
+            </p>
+
+            <p class="text-charcoal/75 text-sm sm:text-base leading-relaxed">
+              Conduzido pelo <strong class="font-semibold text-charcoal">Dr. Alexsandro Pedron</strong>, o escritório combina sólida experiência jurídica com comunicação transparente — garantindo que você compreenda cada etapa do seu caso sem juridiquês desnecessário.
+            </p>
+
+            <!-- 3 Pilares do Escritório -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+              <div class="card-refined p-5 bg-marble border border-gold-antique/30 rounded-sm">
+                <i data-lucide="user-check" class="w-6 h-6 text-gold-dark mb-3"></i>
+                <h3 class="font-serif font-bold text-sm text-charcoal tracking-wide">Atendimento Direto</h3>
+                <p class="text-xs text-charcoal/70 mt-1.5 leading-relaxed">Contato próximo e transparente diretamente com o advogado especialista.</p>
+              </div>
+              <div class="card-refined p-5 bg-marble border border-gold-antique/30 rounded-sm">
+                <i data-lucide="shield" class="w-6 h-6 text-gold-dark mb-3"></i>
+                <h3 class="font-serif font-bold text-sm text-charcoal tracking-wide">Sigilo & Ética</h3>
+                <p class="text-xs text-charcoal/70 mt-1.5 leading-relaxed">Discrição absoluta e compromisso integral com as prerrogativas legais.</p>
+              </div>
+              <div class="card-refined p-5 bg-marble border border-gold-antique/30 rounded-sm">
+                <i data-lucide="clock" class="w-6 h-6 text-gold-dark mb-3"></i>
+                <h3 class="font-serif font-bold text-sm text-charcoal tracking-wide">Agilidade Técnica</h3>
+                <p class="text-xs text-charcoal/70 mt-1.5 leading-relaxed">Atuação rápida em medidas de urgência, liminares e defesas estratégicas.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO 3: ADVOCACIA HUMANIZADA — FAMÍLIA & PREVIDENCIÁRIO (Tema Claro) -->
+  <!-- ===================================================================== -->
+  <section id="areas-humanizadas" data-theme="light" class="bg-marble text-charcoal py-16 sm:py-28 px-4 sm:px-8 relative border-b border-gold-antique/30">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Cabeçalho da Seção -->
+      <div data-reveal class="text-center max-w-3xl mx-auto space-y-4 mb-10 sm:mb-14">
+        <span class="text-xs font-bold tracking-[0.22em] text-gold-dark uppercase">Acolhimento & Segurança Jurídica</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-charcoal">
+          ADVOCACIA <span class="text-gold-dark">HUMANIZADA</span>
+        </h2>
+        <span class="block w-24 h-px mx-auto gold-rule" aria-hidden="true"></span>
+        <p class="text-charcoal/75 text-base sm:text-lg leading-relaxed">
+          Soluções jurídicas conduzidas com empatia, respeito e clareza para momentos decisivos da sua vida pessoal e familiar.
+        </p>
+
+        <!-- Seletor Interativo de Especialidades -->
+        <div role="tablist" aria-label="Áreas de atuação" class="pt-4 inline-flex flex-wrap justify-center gap-3">
+          <button type="button" onclick="switchSpecialty('familia')" id="tab-familia" role="tab" aria-selected="true" aria-controls="panel-familia" class="tab-btn px-6 py-3 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase">
+            Direito de Família
+          </button>
+          <button type="button" onclick="switchSpecialty('previdenciario')" id="tab-previdenciario" role="tab" aria-selected="false" aria-controls="panel-previdenciario" tabindex="-1" class="tab-btn px-6 py-3 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase">
+            Direito Previdenciário
+          </button>
+        </div>
+      </div>
+
+      <!-- PAINEL 1: DIREITO DE FAMÍLIA -->
+      <div id="panel-familia" role="tabpanel" aria-labelledby="tab-familia" class="fade-in-panel bg-white border border-gold-antique/40 p-6 sm:p-12 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.18)]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-gold/15 text-gold-dark text-xs font-bold tracking-widest uppercase">
+              <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+              <span>Proteção Familiar</span>
+            </div>
+
+            <h3 class="font-serif font-bold text-2xl sm:text-4xl text-charcoal leading-snug">
+              DIREITO DE FAMÍLIA: <span class="text-gold-dark block">PROTEGENDO O QUE REALMENTE IMPORTA.</span>
+            </h3>
+
+            <p class="text-charcoal/80 text-base leading-relaxed">
+              Apoio jurídico humanizado em processos de <strong class="font-semibold text-charcoal">divórcio consensual ou litigioso, guarda de filhos, pensão alimentícia, inventário e partilha de bens</strong>. Atuamos para reduzir desgastes emocionais e preservar a paz familiar.
+            </p>
+
+            <ul class="space-y-4 pt-2">
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-gold/20 text-gold-dark flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </div>
+                <span class="text-sm sm:text-base text-charcoal/85 leading-relaxed"><strong class="font-semibold text-charcoal">Sensibilidade e respeito em cada etapa</strong>, priorizando o bem-estar dos filhos.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-gold/20 text-gold-dark flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </div>
+                <span class="text-sm sm:text-base text-charcoal/85 leading-relaxed"><strong class="font-semibold text-charcoal">Soluções extrajudiciais e acordos seguros</strong> para maior rapidez e menor custo emocional.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-gold/20 text-gold-dark flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </div>
+                <span class="text-sm sm:text-base text-charcoal/85 leading-relaxed"><strong class="font-semibold text-charcoal">Orientação jurídica clara e acolhedora</strong> do primeiro atendimento à conclusão.</span>
+              </li>
+            </ul>
+
+            <div class="pt-4">
+              <a href="https://wa.me/5551999666808?text=Olá,%20gostaria%20de%20agendar%20um%20atendimento%20humanizado%20sobre%20Direito%20de%20Família." target="_blank" rel="noopener noreferrer" class="btn-dark-gold w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full bg-charcoal text-gold hover:bg-gold hover:text-charcoal font-bold text-xs sm:text-sm tracking-wider uppercase">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Atendimento Humanizado em Família</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="chamfered-frame">
+              <img
+                src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=900&q=85"
+                alt="Atendimento jurídico humanizado em Direito de Família"
+                width="900" height="1000" loading="lazy" decoding="async"
+                class="w-full h-[320px] sm:h-[440px] object-cover shadow-md border border-gold-antique/40"
+              />
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PAINEL 2: DIREITO PREVIDENCIÁRIO (Oculto inicialmente, ativado pela aba) -->
+      <div id="panel-previdenciario" role="tabpanel" aria-labelledby="tab-previdenciario" class="hidden fade-in-panel bg-white border border-gold-antique/40 p-6 sm:p-12 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.18)]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-gold/15 text-gold-dark text-xs font-bold tracking-widest uppercase">
+              <i data-lucide="award" class="w-4 h-4"></i>
+              <span>Planejamento & Benefícios INSS</span>
+            </div>
+
+            <h3 class="font-serif font-bold text-2xl sm:text-4xl text-charcoal leading-snug">
+              DIREITO PREVIDENCIÁRIO: <span class="text-gold-dark block">SUA HISTÓRIA MERECE RESPEITO.</span>
+            </h3>
+
+            <p class="text-charcoal/80 text-base leading-relaxed">
+              Após anos de trabalho e contribuição, você merece tranquilidade. Cuidamos do seu <strong class="font-semibold text-charcoal">planejamento previdenciário, pedido de aposentadoria, revisão de benefício, auxílio-doença e BPC/LOAS</strong> com dignidade e segurança.
+            </p>
+
+            <ul class="space-y-4 pt-2">
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-gold/20 text-gold-dark flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </div>
+                <span class="text-sm sm:text-base text-charcoal/85 leading-relaxed"><strong class="font-semibold text-charcoal">Planejamento previdenciário completo</strong> para garantir o melhor valor de benefício possível.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-gold/20 text-gold-dark flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </div>
+                <span class="text-sm sm:text-base text-charcoal/85 leading-relaxed"><strong class="font-semibold text-charcoal">Auxílio em aposentadorias, BPC/LOAS e pensão por morte</strong> sem burocracia para você.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-gold/20 text-gold-dark flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </div>
+                <span class="text-sm sm:text-base text-charcoal/85 leading-relaxed"><strong class="font-semibold text-charcoal">Cuidado humano e paciência em cada detalhe</strong>, explicando todos os cálculos e prazos.</span>
+              </li>
+            </ul>
+
+            <div class="pt-4">
+              <a href="https://wa.me/5551999666808?text=Olá,%20gostaria%20de%20agendar%20uma%20Consulta%20Previdenciária%20com%20a%20Santos%20Pedron." target="_blank" rel="noopener noreferrer" class="btn-dark-gold w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full bg-charcoal text-gold hover:bg-gold hover:text-charcoal font-bold text-xs sm:text-sm tracking-wider uppercase">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                <span>Agendar Consulta Previdenciária</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="chamfered-frame">
+              <img
+                src="https://images.unsplash.com/photo-1516307365426-bea591f05011?auto=format&fit=crop&w=900&q=85"
+                alt="Casal acolhido em consulta de Direito Previdenciário"
+                width="900" height="1000" loading="lazy" decoding="async"
+                class="w-full h-[320px] sm:h-[440px] object-cover shadow-md border border-gold-antique/40"
+              />
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO 4: PLANTÃO CRIMINAL 24H (Tema Escuro — Versão 01 Prata & Ouro)  -->
+  <!-- ===================================================================== -->
+  <section id="plantao-criminal" data-theme="dark" class="bg-obsidian-radial text-white py-16 sm:py-28 px-4 sm:px-8 relative overflow-hidden border-b border-gold/30">
+
+    <!-- Imagem de Fundo Atmosférica (Tribunal / Martelo Escurecido) -->
+    <div class="absolute inset-0 opacity-15 pointer-events-none" aria-hidden="true">
+      <img
+        src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1600&q=80"
+        alt=""
+        loading="lazy" decoding="async"
+        class="w-full h-full object-cover grayscale-[35%]"
+      />
+    </div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+        <!-- Coluna Esquerda: Alerta e Orientações dos Posts -->
+        <div data-reveal class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-bold tracking-widest uppercase">
+            <i data-lucide="siren" class="w-4 h-4"></i>
+            <span>Atendimento Imediato 24 Horas</span>
+          </div>
+
+          <h2 class="font-serif font-bold text-[1.7rem] min-[400px]:text-3xl sm:text-4xl lg:text-5xl leading-[1.2] sm:leading-tight">
+            DISCUSSÃO QUE TERMINA NA DELEGACIA: <span class="text-gold-metallic block mt-1">O QUE FAZER?</span>
+          </h2>
+
+          <p class="text-silver-bright/90 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Em situações de flagrante, intimação policial ou audiência de custódia, cada palavra importa. Conhecer e exercer suas garantias constitucionais faz toda a diferença na sua defesa.
+          </p>
+
+          <!-- 3 Cards de Orientação Rápida (Extraídos dos Posts Oficiais) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="card-refined card-dark bg-graphite/90 border border-gold/30 p-5 rounded-sm">
+              <div class="w-9 h-9 rounded-full bg-gold/15 text-gold flex items-center justify-center mb-3.5">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif font-bold text-sm text-gold-light tracking-wide">Mantenha a Calma</h3>
+              <p class="text-xs text-silver mt-1.5 leading-relaxed">Não resista à abordagem policial e evite discussões exaltadas no local.</p>
+            </div>
+
+            <div class="card-refined card-dark bg-graphite/90 border border-gold/30 p-5 rounded-sm">
+              <div class="w-9 h-9 rounded-full bg-gold/15 text-gold flex items-center justify-center mb-3.5">
+                <i data-lucide="mic-off" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif font-bold text-sm text-gold-light tracking-wide">Direito ao Silêncio</h3>
+              <p class="text-xs text-silver mt-1.5 leading-relaxed">Garantia constitucional: você não é obrigado a produzir provas contra si mesmo.</p>
+            </div>
+
+            <div class="card-refined card-dark bg-graphite/90 border border-gold/30 p-5 rounded-sm">
+              <div class="w-9 h-9 rounded-full bg-gold/15 text-gold flex items-center justify-center mb-3.5">
+                <i data-lucide="scale" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif font-bold text-sm text-gold-light tracking-wide">Chame um Advogado</h3>
+              <p class="text-xs text-silver mt-1.5 leading-relaxed">Solicite imediatamente a presença de um advogado criminalista antes de depor.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Card de Emergência Criminal -->
+        <div data-reveal class="lg:col-span-5">
+          <div class="bg-obsidian/95 border-2 border-gold p-7 sm:p-10 rounded-sm shadow-[0_25px_60px_rgba(0,0,0,0.9)] text-center space-y-6 relative">
+            <!-- Filete interno de acabamento -->
+            <span class="absolute inset-2 border border-gold/15 pointer-events-none" aria-hidden="true"></span>
+
+            <div class="w-16 h-16 mx-auto rounded-full bg-gold/15 border border-gold flex items-center justify-center text-gold">
+              <i data-lucide="phone-forwarded" class="w-8 h-8"></i>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold tracking-[0.22em] text-gold uppercase">Urgência em Delegacias e Presídios</p>
+              <h3 class="font-serif font-bold text-2xl sm:text-3xl text-white mt-2.5 leading-snug">
+                PLANTÃO CRIMINAL: <span class="text-gold-metallic block">LIGUE AGORA</span>
+              </h3>
+            </div>
+
+            <p class="text-sm text-silver leading-relaxed">
+              Acompanhamento imediato em delegacias, prisões em flagrante, audiências de custódia e pedidos de liberdade provisória.
+            </p>
+
+            <a href="https://wa.me/5551999666808?text=URGENTE:%20Preciso%20de%20atendimento%20do%20Plantão%20Criminal%2024h%20Santos%20Pedron." target="_blank" rel="noopener noreferrer" class="btn-pill-gold relative w-full py-4 px-6 rounded-full inline-flex items-center justify-center gap-3 text-white font-bold text-base tracking-wider">
+              <i data-lucide="phone" class="btn-icon w-5 h-5 text-gold transition-colors"></i>
+              <span>(51) 99966-6808</span>
+            </a>
+
+            <p class="text-[11px] text-silver/70 tracking-wider uppercase">
+              Atendimento 24 horas • Sigilo Absoluto • OAB/RS
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO 5: TRIAGEM & CONTATO RÁPIDO (Tema Claro — Versão 03 Logo)       -->
+  <!-- ===================================================================== -->
+  <section id="contato" data-theme="light" class="bg-marble-texture text-charcoal py-16 sm:py-28 px-4 sm:px-8">
+    <div class="max-w-5xl mx-auto">
+
+      <div data-reveal class="relative bg-white border border-gold-antique/50 p-6 sm:p-12 lg:p-14 shadow-[0_35px_70px_-35px_rgba(0,0,0,0.25)]">
+
+        <!-- Cantoneiras Douradas -->
+        <span class="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-gold-antique" aria-hidden="true"></span>
+        <span class="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-gold-antique" aria-hidden="true"></span>
+        <span class="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-gold-antique" aria-hidden="true"></span>
+        <span class="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-gold-antique" aria-hidden="true"></span>
+
+        <div class="text-center max-w-2xl mx-auto space-y-4 mb-10">
+          <span class="text-xs font-bold tracking-[0.22em] text-gold-dark uppercase">Canal Direto com o Escritório</span>
+          <h2 class="font-serif font-bold text-[1.7rem] min-[400px]:text-3xl sm:text-4xl text-charcoal leading-tight">
+            INICIE SEU <span class="text-gold-dark">ATENDIMENTO JURÍDICO</span>
+          </h2>
+          <span class="block w-24 h-px mx-auto gold-rule" aria-hidden="true"></span>
+          <p class="text-sm sm:text-base text-charcoal/75 leading-relaxed">
+            Selecione a área desejada e descreva brevemente sua necessidade. Sua mensagem será direcionada diretamente para a equipe do <strong class="font-semibold text-charcoal">Dr. Alexsandro Pedron</strong> via WhatsApp.
+          </p>
+        </div>
+
+        <!-- Os dados NÃO são armazenados: o formulário apenas monta a mensagem e abre o WhatsApp. -->
+        <form id="whatsapp-form" onsubmit="sendToWhatsApp(event)" class="space-y-6" autocomplete="on">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-2">Seu Nome Completo</label>
+              <input type="text" id="client-name" name="name" autocomplete="name" maxlength="120" required placeholder="Ex: João da Silva" class="field w-full px-4 py-3.5 bg-marble border border-gold-antique/40 focus:outline-none text-sm text-charcoal" />
+            </div>
+
+            <div>
+              <label for="client-area" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-2">Área de Atendimento</label>
+              <select id="client-area" name="area" class="field w-full px-4 py-3.5 bg-marble border border-gold-antique/40 focus:outline-none text-sm text-charcoal">
+                <option value="Plantão Criminal 24h (Urgência)">Plantão Criminal 24h (Urgência)</option>
+                <option value="Direito de Família (Divórcio, Guarda, Pensão)">Direito de Família (Divórcio, Guarda, Pensão)</option>
+                <option value="Direito Previdenciário (Aposentadoria, BPC, Revisão)">Direito Previdenciário (Aposentadoria, BPC, Revisão)</option>
+                <option value="Outra Orientação Jurídica">Outra Orientação Jurídica</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="client-message" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-2">Resumo da Situação (Sigiloso)</label>
+            <textarea id="client-message" name="message" rows="3" maxlength="1500" required placeholder="Descreva brevemente como podemos ajudar..." class="field w-full px-4 py-3.5 bg-marble border border-gold-antique/40 focus:outline-none text-sm text-charcoal leading-relaxed"></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-5 pt-2 border-t border-gold-antique/20 sm:border-0">
+            <p class="text-xs text-charcoal/65 flex items-center gap-2 pt-4 sm:pt-0">
+              <i data-lucide="lock" class="w-4 h-4 text-gold-dark shrink-0"></i>
+              <span>Atendimento protegido pelo sigilo profissional da advocacia.</span>
+            </p>
+
+            <button type="submit" class="btn-dark-gold w-full sm:w-auto px-8 py-4 rounded-full bg-charcoal text-gold hover:bg-gold hover:text-charcoal font-bold text-xs sm:text-sm tracking-wider uppercase inline-flex items-center justify-center gap-2.5 cursor-pointer">
+              <span>Enviar para o WhatsApp</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- RODAPÉ OFICIAL (Fundo #0D0D0D — Logo Versão 01 Prata & Ouro)          -->
+  <!-- ===================================================================== -->
+  <footer class="bg-[#0B0B0B] text-silver border-t border-gold/30 pt-14 pb-24 sm:pb-14 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 pb-10 border-b border-white/10">
+
+      <!-- Coluna 1: Identidade -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="font-serif font-bold text-xl tracking-[0.14em] text-brushed-silver">SANTOS PEDRON</span>
+          <span class="text-xs font-serif tracking-[0.25em] text-gold border-l border-gold/40 pl-3">ADV.BR</span>
+        </div>
+        <p class="text-xs text-silver/80 leading-relaxed max-w-sm">
+          Escritório de advocacia comprometido com a defesa técnica de excelência, ética profissional e atendimento jurídico humanizado.
+        </p>
+        <p class="text-xs font-semibold text-gold tracking-wider">OAB/RS • Dr. Alexsandro Pedron</p>
+      </div>
+
+      <!-- Coluna 2: Áreas -->
+      <div class="space-y-4">
+        <h4 class="font-serif text-sm font-bold text-white tracking-wider uppercase">Áreas de Atuação</h4>
+        <ul class="space-y-2.5 text-xs text-silver/85">
+          <li><a href="#plantao-criminal" class="hover:text-gold transition-colors">• Direito Criminal & Plantão 24h</a></li>
+          <li><a href="#areas-humanizadas" onclick="switchSpecialty('familia')" class="hover:text-gold transition-colors">• Direito de Família e Sucessões</a></li>
+          <li><a href="#areas-humanizadas" onclick="switchSpecialty('previdenciario')" class="hover:text-gold transition-colors">• Direito Previdenciário & INSS</a></li>
+          <li><a href="#sobre" class="hover:text-gold transition-colors">• Consultoria Jurídica Preventiva</a></li>
+        </ul>
+      </div>
+
+      <!-- Coluna 3: Canais -->
+      <div class="space-y-4">
+        <h4 class="font-serif text-sm font-bold text-white tracking-wider uppercase">Canais Oficiais</h4>
+        <ul class="space-y-3 text-xs text-silver/90">
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="phone" class="w-4 h-4 text-gold shrink-0"></i>
+            <a href="https://wa.me/5551999666808" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">(51) 99966-6808 (Plantão & WhatsApp)</a>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="globe" class="w-4 h-4 text-gold shrink-0"></i>
+            <span>santospedron.adv.br</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="instagram" class="w-4 h-4 text-gold shrink-0"></i>
+            <span>@santospedron.adv.br</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-[11px] text-silver/60 text-center sm:text-left">
+      <p>© 2026 Santos Pedron Advogados. Todos os direitos reservados.</p>
+      <p>Caráter meramente informativo, em conformidade com o Provimento 205/2021 da OAB.</p>
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE DE WHATSAPP (Padrão Preto Fosco & Ouro) -->
+  <a href="https://wa.me/5551999666808?text=Olá,%20vim%20pelo%20site%20Santos%20Pedron%20Advogados%20e%20gostaria%20de%20orientação." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" class="whatsapp-float fixed right-5 sm:right-6 z-50 w-14 h-14 rounded-full bg-obsidian border-2 border-gold text-gold shadow-[0_10px_30px_rgba(0,0,0,0.75)] hover:bg-gold hover:text-obsidian flex items-center justify-center group">
+    <i data-lucide="message-circle" class="w-6 h-6"></i>
+    <span class="hidden sm:block absolute right-16 bg-obsidian text-gold border border-gold/40 text-xs font-semibold px-3 py-1.5 rounded-sm whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition pointer-events-none shadow-lg">
+      Plantão WhatsApp
+    </span>
+  </a>
+
+  <!-- SCRIPTS DE INTERATIVIDADE E CONTROLE DO MANUAL DE MARCA -->
+  <script>
+    const WHATSAPP_PHONE = '5551999666808';
+
+    // Entrada discreta dos blocos (configurada primeiro para nunca deixar conteúdo oculto)
+    (function setupReveal() {
+      const items = document.querySelectorAll('[data-reveal]');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      items.forEach(el => io.observe(el));
+    })();
+
+    // Inicializa ícones Lucide (com proteção caso a CDN falhe)
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    // Logo oficial: carrega assets/logo-santos-pedron.png se o arquivo existir;
+    // caso contrário, mantém o brasão vetorial original.
+    (function loadOfficialLogo() {
+      const img = document.querySelector('.brand-official');
+      if (!img) return;
+      const probe = new Image();
+      probe.onload = () => {
+        img.src = probe.src;
+        img.alt = 'Santos Pedron Advogados';
+        document.body.classList.add('has-official-logo');
+      };
+      probe.src = img.dataset.src;
+    })();
+
+    // Menu Mobile
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    function setMobileMenu(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      mobileBtn.setAttribute('aria-expanded', String(open));
+      mobileBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      mobileBtn.querySelector('.icon-open').classList.toggle('hidden', open);
+      mobileBtn.querySelector('.icon-close').classList.toggle('hidden', !open);
+    }
+
+    mobileBtn.addEventListener('click', () => {
+      setMobileMenu(mobileMenu.classList.contains('hidden'));
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => setMobileMenu(false));
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+        setMobileMenu(false);
+        mobileBtn.focus();
+      }
+    });
+    document.addEventListener('click', e => {
+      if (!mobileMenu.classList.contains('hidden') && !e.target.closest('#main-header')) {
+        setMobileMenu(false);
+      }
+    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', e => {
+      if (e.matches) setMobileMenu(false);
+    });
+
+    // Alternância de Abas (Família vs Previdenciário)
+    function switchSpecialty(area) {
+      const tabs = {
+        familia: { tab: document.getElementById('tab-familia'), panel: document.getElementById('panel-familia') },
+        previdenciario: { tab: document.getElementById('tab-previdenciario'), panel: document.getElementById('panel-previdenciario') }
+      };
+      Object.keys(tabs).forEach(key => {
+        const active = key === area;
+        tabs[key].panel.classList.toggle('hidden', !active);
+        tabs[key].tab.setAttribute('aria-selected', String(active));
+        tabs[key].tab.setAttribute('tabindex', active ? '0' : '-1');
+      });
+    }
+
+    // Navegação das abas pelo teclado (setas esquerda/direita)
+    document.querySelector('[role="tablist"]').addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = document.activeElement.id === 'tab-familia' ? 'previdenciario' : 'familia';
+      switchSpecialty(next);
+      document.getElementById('tab-' + next).focus();
+    });
+
+    // Formulário Inteligente para WhatsApp
+    // Nenhum dado é armazenado: a mensagem é montada no navegador e enviada ao WhatsApp.
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('client-name').value.trim();
+      const area = document.getElementById('client-area').value;
+      const msg = document.getElementById('client-message').value.trim();
+      if (!name || !msg) return;
+
+      const text = `Olá, Santos Pedron Advogados.\n\n*Nome:* ${name}\n*Área:* ${area}\n*Relato:* ${msg}`;
+      const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
+      const win = window.open(url, '_blank');
+      if (win) {
+        win.opener = null;
+      } else {
+        window.location.href = url; // fallback se o navegador bloquear a nova aba
+      }
+    }
+
+    // Controle Dinâmico da Logo no Cabeçalho conforme Manual de Aplicação:
+    // Versão 01 (Prata Escovado & Ouro) sobre seções escuras;
+    // Versão 03 (Policromática Fundo Claro) sobre seções de mármore claro.
+    // As cores de cada versão ficam no CSS (#main-header.header-light / .header-dark).
+    const header = document.getElementById('main-header');
+    const themedSections = document.querySelectorAll('section[data-theme]');
+    const navLinks = document.querySelectorAll('.nav-link, .mobile-link:not(.mobile-link-cta)');
+
+    function updateHeaderTheme() {
+      const headerHeight = header.offsetHeight;
+      let activeTheme = 'dark';
+      let activeId = null;
+
+      themedSections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= headerHeight + 10 && rect.bottom >= headerHeight) {
+          activeTheme = section.getAttribute('data-theme');
+        }
+        // Seção "ativa" para destacar o link correspondente no menu
+        if (rect.top <= window.innerHeight * 0.4 && rect.bottom > window.innerHeight * 0.4) {
+          activeId = section.id;
+        }
+      });
+
+      header.classList.toggle('header-light', activeTheme === 'light');
+      header.classList.toggle('header-dark', activeTheme !== 'light');
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+
+      navLinks.forEach(link => {
+        link.classList.toggle('is-active', activeId !== null && link.getAttribute('href') === '#' + activeId);
+      });
+    }
+
+    let ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        updateHeaderTheme();
+        ticking = false;
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('load', updateHeaderTheme);
+    updateHeaderTheme();
+  </script>
+</body>
+</html>
